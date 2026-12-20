@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1055,8 +1055,33 @@
       <span class="hidden sm:inline-block text-[#06B6D4] text-[11px]">TACTICAL CATALYST</span>
     </a>
 
-    <!-- Right Controls: Tactical Audio Toggle + Unified 3-Line Menu Trigger -->
+    <!-- Right Controls: Language Toggle (EN/ID) + Tactical Audio Toggle + Unified 3-Line Menu Trigger -->
     <div class="pointer-events-auto flex items-center gap-2">
+      <!-- Bilingual Toggle Pill (Default: EN) -->
+      <div
+        id="lang-toggle"
+        role="group"
+        aria-label="Language Switcher"
+        class="inline-flex items-center p-1 rounded-full bg-[#041524]/88 backdrop-blur-xl border border-[#0284C7]/45 text-[11px] font-mono font-bold shadow-[0_12px_30px_rgba(4,21,36,0.85)]"
+      >
+        <button
+          id="lang-btn-en"
+          type="button"
+          data-lang="en"
+          aria-pressed="true"
+          class="lang-btn px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer bg-[#F97316] text-[#041524] shadow-[0_0_12px_rgba(249,115,22,0.45)]"
+          title="Switch to English"
+        >EN</button>
+        <button
+          id="lang-btn-id"
+          type="button"
+          data-lang="id"
+          aria-pressed="false"
+          class="lang-btn px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer text-[#CBD5E1] hover:text-[#F8FAFC]"
+          title="Ganti ke Bahasa Indonesia"
+        >ID</button>
+      </div>
+
       <button
         id="tactical-audio-btn"
         type="button"
@@ -1096,14 +1121,14 @@
     <div class="w-full max-w-5xl mx-auto pt-20 sm:pt-24 flex-1 flex flex-col justify-center">
       <div class="flex items-center justify-between mb-6 text-xs font-mono tracking-[0.25em] text-[#06B6D4] uppercase">
         <span>// TACTICAL NAVIGATION MATRIX</span>
-        <span class="hidden sm:inline text-[#CBD5E1]/70">ESC TO CLOSE</span>
+        <span data-i18n="nav_esc" class="hidden sm:inline text-[#CBD5E1]/70">ESC TO CLOSE</span>
       </div>
 
       <nav class="flex flex-col" aria-label="Navigasi Utama">
         <a href="#home" data-nav="home" class="nav-pill overlay-nav-link active-pill group">
           <span class="flex items-baseline gap-4 sm:gap-6">
             <span class="overlay-nav-idx text-xs sm:text-sm font-mono text-[#06B6D4]">01</span>
-            <span class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Home</span>
+            <span data-i18n="nav_home" class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Home</span>
           </span>
           <span class="flex items-center gap-2 text-xs font-mono text-[#CBD5E1] group-hover:text-[#06B6D4]">
             <span class="hidden sm:inline">COMMAND CENTER</span>
@@ -1114,7 +1139,7 @@
         <a href="#about" data-nav="about" class="nav-pill overlay-nav-link group">
           <span class="flex items-baseline gap-4 sm:gap-6">
             <span class="overlay-nav-idx text-xs sm:text-sm font-mono text-[#06B6D4]">02</span>
-            <span class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Identitas</span>
+            <span data-i18n="nav_about" class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Identity</span>
           </span>
           <span class="flex items-center gap-2 text-xs font-mono text-[#CBD5E1] group-hover:text-[#06B6D4]">
             <span class="hidden sm:inline">ORIX &amp; PROFILE</span>
@@ -1125,7 +1150,7 @@
         <a href="#dokumentasi" data-nav="dokumentasi" class="nav-pill overlay-nav-link group">
           <span class="flex items-baseline gap-4 sm:gap-6">
             <span class="overlay-nav-idx text-xs sm:text-sm font-mono text-[#06B6D4]">03</span>
-            <span class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Arsip</span>
+            <span data-i18n="nav_archive" class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Archives</span>
           </span>
           <span class="flex items-center gap-2 text-xs font-mono text-[#CBD5E1] group-hover:text-[#06B6D4]">
             <span class="hidden sm:inline">MISSIONS &amp; LOGS</span>
@@ -1136,7 +1161,7 @@
         <a href="#skill" data-nav="skill" class="nav-pill overlay-nav-link group">
           <span class="flex items-baseline gap-4 sm:gap-6">
             <span class="overlay-nav-idx text-xs sm:text-sm font-mono text-[#06B6D4]">04</span>
-            <span class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Skills</span>
+            <span data-i18n="nav_skills" class="text-3xl sm:text-6xl font-display font-bold tracking-tight uppercase">Skills</span>
           </span>
           <span class="flex items-center gap-2 text-xs font-mono text-[#CBD5E1] group-hover:text-[#06B6D4]">
             <span class="hidden sm:inline">TECH ARSENAL &amp; 3D ORB</span>
@@ -1171,7 +1196,7 @@
     <div class="flex items-center gap-2">
       <span class="w-2.5 h-2.5 rounded-full bg-[#F97316] animate-ping"></span>
       <span class="text-[#F8FAFC] font-bold tracking-wider">LIVE EDIT</span>
-      <span id="live-edit-status" class="hidden sm:inline text-[#06B6D4]">Klik teks untuk ubah • Klik balok skill (1–4) untuk atur level</span>
+      <span id="live-edit-status" data-i18n="live_status" class="hidden sm:inline text-[#06B6D4]">Click text to edit • Click skill bars (1–4) to adjust level</span>
     </div>
     <div class="flex flex-wrap items-center gap-1.5">
       <button id="live-edit-export-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F97316] text-[#041524] font-bold hover:brightness-110 transition cursor-pointer" title="Download file index.html terbaru dengan perubahan Anda">
@@ -1180,7 +1205,7 @@
       </button>
       <button id="live-edit-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0A253D] border border-[#06B6D4]/50 text-[#06B6D4] hover:bg-[#06B6D4]/15 transition cursor-pointer" title="Salin ringkasan perubahan JSON ke clipboard">
         <i class="ph-bold ph-copy"></i>
-        <span>Salin JSON</span>
+        <span data-i18n="live_copy">Copy JSON</span>
       </button>
       <button id="live-edit-reset-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0A253D] border border-[#CBD5E1]/25 text-[#CBD5E1] hover:border-[#F97316] hover:text-[#F97316] transition cursor-pointer" title="Kembalikan ke teks &amp; skill awal">
         <i class="ph-bold ph-arrow-counter-clockwise"></i>
@@ -1188,7 +1213,7 @@
       </button>
       <button id="live-edit-exit-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0284C7] text-[#F8FAFC] font-bold hover:bg-[#06B6D4] hover:text-[#041524] transition cursor-pointer">
         <i class="ph-bold ph-check"></i>
-        <span>Selesai</span>
+        <span data-i18n="live_done">Done</span>
       </button>
     </div>
   </aside>
@@ -1204,7 +1229,7 @@
            (Hanya tulisan di atas kolam interaktif — card foto ada di bawah kolam) -->
       <div id="pond-hero" class="text-center">
         <div class="max-w-4xl mx-auto flex flex-col items-center space-y-4 pointer-events-none">
-          <p class="pond-serif-intro text-2xl sm:text-3xl text-[#E0F2FE]/90">
+          <p data-i18n="pond_intro" class="pond-serif-intro text-2xl sm:text-3xl text-[#E0F2FE]/90">
             hello, it&rsquo;s
           </p>
 
@@ -1214,7 +1239,7 @@
           </h1>
 
           <!-- Tagline singkat & Typewriter Role -->
-          <p class="pond-hero-sub max-w-xl text-sm sm:text-base font-sans text-[#E2E8F0]/88 tracking-wide leading-relaxed pt-1">
+          <p data-i18n="pond_sub" class="pond-hero-sub max-w-xl text-sm sm:text-base font-sans text-[#E2E8F0]/88 tracking-wide leading-relaxed pt-1">
             tactical builder &amp; product-minded technologist &mdash; exploring AI, Cloud, UI/UX &amp; creative tech on the internet
           </p>
 
@@ -1228,14 +1253,14 @@
         <!-- Subtle interaction hint & Scroll Cue to Profile Card below the pond -->
         <div class="absolute bottom-8 inset-x-0 flex flex-col items-center gap-3 px-4">
           <span id="pond-interact-hint" class="pond-hint-fade text-[11px] font-mono tracking-[0.16em] uppercase text-[#BAE6FD]/70 pointer-events-none">
-            klik air untuk riak &amp; memanggil koi
+            <span data-i18n="pond_hint">click the water to ripple &amp; call the koi</span>
           </span>
           <a
             href="#hero-profile-anchor"
             class="group pointer-events-auto inline-flex flex-col items-center gap-1.5 text-xs font-mono tracking-[0.2em] uppercase text-[#E0F2FE]/80 hover:text-[#F97316] transition-colors"
             aria-label="Scroll ke foto profil dan detail portofolio"
           >
-            <span>lihat profil &amp; karya</span>
+            <span data-i18n="pond_cue">view profile &amp; work</span>
             <i class="ph-bold ph-arrow-down text-base text-[#06B6D4] group-hover:text-[#F97316] pond-cue-arrow"></i>
           </a>
         </div>
@@ -1387,16 +1412,16 @@
 
             <!-- Deskripsi Pembuka / Hero Copywriting Resmi -->
             <div class="space-y-3 max-w-xl">
-              <p class="text-base sm:text-lg font-normal text-[#CBD5E1] leading-relaxed">
-                <strong class="text-[#F8FAFC]">Tactical Builder &amp; Product-Minded Technologist.</strong> Membaca peta besar sistem, menyatukan ide, dan mengeksekusi solusi digital berbasis AI, Cloud, dan UI/UX dengan presisi tinggi.
+              <p data-i18n-html="profile_bio" class="text-base sm:text-lg font-normal text-[#CBD5E1] leading-relaxed">
+                <strong class="text-[#F8FAFC]">Tactical Builder &amp; Product-Minded Technologist.</strong> Mapping the big picture of systems, aligning ideas, and executing AI, Cloud, and UI/UX solutions with high precision.
               </p>
-              <p class="text-xs sm:text-sm font-mono text-[#06B6D4]">
-                Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati
+              <p data-i18n="profile_edu" class="text-xs sm:text-sm font-mono text-[#06B6D4]">
+                Informatics Engineering Student at UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati
               </p>
               <!-- Motto Karakter -->
               <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-2xl bg-[#0A253D]/80 border border-[#0284C7]/45">
                 <span class="text-xs sm:text-sm italic text-[#F97316] font-semibold">
-                  &ldquo;Map the sky, strike the target.&rdquo; &mdash; Hiduplah seperti Larry: berani ambil risiko, disiplin, dan langsung mengeksekusi ide sampai tuntas.
+                  <span data-i18n="profile_motto">&ldquo;Map the sky, strike the target.&rdquo; &mdash; Live like Larry: take bold risks, stay disciplined, and execute ideas all the way through.</span>
                 </span>
               </div>
             </div>
@@ -1411,7 +1436,7 @@
                 class="btn-kingfisher-primary w-full sm:w-auto py-3.5 px-8 flex items-center justify-center gap-3 text-sm sm:text-base font-bold tracking-wide group"
               >
                 <i class="ph-bold ph-file-text text-xl text-[#F8FAFC]"></i>
-                <span>Akses Curriculum Vitae</span>
+                <span data-i18n="cta_cv">View Curriculum Vitae</span>
                 <i class="ph-bold ph-arrow-up-right text-lg text-[#06B6D4] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
               </a>
 
@@ -1420,7 +1445,7 @@
                 class="btn-ghost-pill w-full sm:w-auto py-3.5 px-7 flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold"
               >
                 <i class="ph-bold ph-projector-screen-chart text-lg text-[#06B6D4]"></i>
-                <span>Eksplorasi Proyek &amp; Arsip</span>
+                <span data-i18n="cta_explore">Explore Projects &amp; Archives</span>
               </a>
             </div>
 
@@ -1453,13 +1478,13 @@
               <i class="ph-bold ph-film-strip"></i>
               <span>HIGHLIGHT</span>
             </span>
-            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F8FAFC]">
-              Recap Sorotan Kegiatan 
+            <h2 data-i18n="highlight_title" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F8FAFC]">
+              Featured Activity Recap
             </h2>
           </div>
 
           <div class="flex items-center gap-3">
-            <span class="text-xs text-[#CBD5E1]/70 hidden sm:inline">Hover untuk jeda otomatis</span>
+            <span data-i18n="carousel_hint" class="text-xs text-[#CBD5E1]/70 hidden sm:inline">Hover to pause</span>
             <button id="carousel-toggle-btn" type="button" class="btn-ghost-pill px-3.5 py-1 text-xs font-mono flex items-center gap-1.5" aria-label="Jeda atau putar carousel">
               <i id="carousel-toggle-icon" class="ph-bold ph-pause text-[#F97316]"></i>
               <span id="carousel-toggle-text">Pause</span>
@@ -1486,8 +1511,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 01</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">OSIS SMAN 12 Bandung</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Ketua Seksi Bidang Agama (2023-2024), memimpin seluruh program kegiatan keagamaan.</p>
+              <h3 data-i18n="hl1_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">OSIS SMAN 12 Bandung</h3>
+              <p data-i18n="hl1_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Head of Religious Affairs Division (2023–2024), leading school-wide religious programs.</p>
             </article>
 
             <!-- Item 2: No 2 (Greenify SMAN 12 Bandung) -->
@@ -1498,8 +1523,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 02</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Greenify SMAN 12 Bandung</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Bendahara Umum (2023-2024), mengelola dan mencatat laporan keuangan organisasi.</p>
+              <h3 data-i18n="hl2_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Greenify SMAN 12 Bandung</h3>
+              <p data-i18n="hl2_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">General Treasurer (2023–2024), managing and recording organization finances.</p>
             </article>
 
             <!-- Item 3: No 4 (Komisi Disiplin Informatika UIN SGD) -->
@@ -1510,8 +1535,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 04</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Komisi Disiplin IF UIN SGD</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Periode 2026-2027, menjaga ketertiban, kedisiplinan, &amp; pengawasan aturan organisasi.</p>
+              <h3 data-i18n="hl3_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Disciplinary Commission IF UIN SGD</h3>
+              <p data-i18n="hl3_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Term 2026–2027, upholding order, discipline, and organizational compliance.</p>
             </article>
 
             <!-- Item 4: No 19 (Hiking Gunung Artapela 2026) -->
@@ -1522,8 +1547,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 19</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Hiking Gunung Artapela</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Kegiatan outdoor &amp; pendakian Gunung Artapela sebagai sarana rekreasi diri (2026).</p>
+              <h3 data-i18n="hl4_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Mount Artapela Hike</h3>
+              <p data-i18n="hl4_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Outdoor hike &amp; summit trip at Mount Artapela for recharging (2026).</p>
             </article>
 
             <!-- ===== SET 2 (Duplikasi Mulus untuk Infinite Loop) ===== -->
@@ -1534,8 +1559,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 01</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">OSIS SMAN 12 Bandung</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Ketua Seksi Bidang Agama (2023-2024), memimpin seluruh program kegiatan keagamaan.</p>
+              <h3 data-i18n="hl1_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">OSIS SMAN 12 Bandung</h3>
+              <p data-i18n="hl1_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Head of Religious Affairs Division (2023–2024), leading school-wide religious programs.</p>
             </article>
 
             <article class="w-64 h-64 rounded-2xl p-3 kingfisher-glass spotlight-card flex flex-col shrink-0 group" aria-hidden="true">
@@ -1545,8 +1570,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 02</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Greenify SMAN 12 Bandung</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Bendahara Umum (2023-2024), mengelola dan mencatat keuangan organisasi.</p>
+              <h3 data-i18n="hl2_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Greenify SMAN 12 Bandung</h3>
+              <p data-i18n="hl2_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">General Treasurer (2023–2024), managing and recording organization finances.</p>
             </article>
 
             <article class="w-64 h-64 rounded-2xl p-3 kingfisher-glass spotlight-card flex flex-col shrink-0 group" aria-hidden="true">
@@ -1556,8 +1581,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 04</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Komisi Disiplin IF UIN SGD</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Periode 2026-2027, menjaga ketertiban, kedisiplinan, &amp; pengawasan aturan organisasi.</p>
+              <h3 data-i18n="hl3_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Disciplinary Commission IF UIN SGD</h3>
+              <p data-i18n="hl3_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Term 2026–2027, upholding order, discipline, and organizational compliance.</p>
             </article>
 
             <article class="w-64 h-64 rounded-2xl p-3 kingfisher-glass spotlight-card flex flex-col shrink-0 group" aria-hidden="true">
@@ -1567,8 +1592,8 @@
                   <span class="tech-badge tech-badge-ember">HIGHLIGHT // 19</span>
                 </div>
               </div>
-              <h3 class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Hiking Gunung Artapela</h3>
-              <p class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Kegiatan outdoor &amp; pendakian Gunung Artapela sebagai sarana rekreasi diri (2026).</p>
+              <h3 data-i18n="hl4_title" class="text-xs font-bold text-[#F97316] uppercase tracking-wider line-clamp-1">Mount Artapela Hike</h3>
+              <p data-i18n="hl4_desc" class="text-xs text-[#CBD5E1] line-clamp-2 mt-1">Outdoor hike &amp; summit trip at Mount Artapela for recharging (2026).</p>
             </article>
           </div>
         </div>
@@ -1614,7 +1639,7 @@
 
             <!-- Paragraf Profil Tentang Saya -->
             <p class="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-              Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati. Fokus membangun produk digital yang <strong class="text-[#F8FAFC]">tajam secara arsitektur dan intuitif secara visual</strong> — menggabungkan AI/ML, Cloud Computing, dan IT Product Management. Memahami peta besar masalah secara utuh, menyelaraskan tim, lalu menukik mengeksekusi solusi dengan kecepatan dan akurasi tinggi tanpa terjebak teori kosong.
+              <span data-i18n-html="about_bio">Informatics Engineering student at UIN Sunan Gunung Djati Bandung &amp; Co-Lead of GemiDjati. Focused on building digital products that are <strong class="text-[#F8FAFC]">architecturally sharp and visually intuitive</strong> — combining AI/ML, Cloud Computing, and IT Product Management. I map the full problem landscape, align the team, and dive straight into high-precision execution without getting stuck in empty theory.</span>
             </p>
           </div>
 
@@ -1628,7 +1653,7 @@
               </div>
               <h3 class="text-sm font-bold text-[#F8FAFC]">IT Product &amp; Project</h3>
               <p class="text-xs text-[#CBD5E1]/85 leading-relaxed">
-                Mengorkestrasi alur kerja tim, menyusun PRD &amp; Gantt Chart presisi, dan memastikan produk rilis tepat sasaran.
+                <span data-i18n="pillar1_desc">Orchestrating team workflows, crafting precise PRDs &amp; Gantt charts, and shipping products on target.</span>
               </p>
             </div>
 
@@ -1640,7 +1665,7 @@
               </div>
               <h3 class="text-sm font-bold text-[#F8FAFC]">AI/ML &amp; Cloud</h3>
               <p class="text-xs text-[#CBD5E1]/85 leading-relaxed">
-                Merancang otomasi alur kerja, sistem multi-agent AI, dan infrastruktur cloud yang tangguh serta terukur.
+                <span data-i18n="pillar2_desc">Designing workflow automation, multi-agent AI systems, and resilient, scalable cloud infrastructure.</span>
               </p>
             </div>
 
@@ -1652,7 +1677,7 @@
               </div>
               <h3 class="text-sm font-bold text-[#F8FAFC]">UI/UX &amp; Visual Lab</h3>
               <p class="text-xs text-[#CBD5E1]/85 leading-relaxed">
-                Menyederhanakan kompleksitas sistem menjadi antarmuka visual yang tajam, aerodinamis, dan intuitif.
+                <span data-i18n="pillar3_desc">Distilling complex systems into sharp, aerodynamic, and intuitive visual interfaces.</span>
               </p>
             </div>
           </div>
@@ -2152,7 +2177,7 @@
                 <span>"ORIX" — LOW-POLY MECHA KINGFISHER</span>
               </div>
               <p class="text-[11px] text-[#CBD5E1]/90 leading-relaxed">
-                Gerakkan kursor atau klik maskot untuk melihat artikulasi sayap <span class="text-[#06B6D4] font-semibold">Kinetic Cyan</span>, dada low-poly <span class="text-[#F97316] font-semibold">Kingfisher Ember</span>, sendi servo mekanis, dan paruh tombak panah <span class="text-[#0284C7] font-semibold">45 derajat</span>.
+                <span data-i18n-html="orix_caption">Move your cursor or click the mascot to see the articulated <span class="text-[#06B6D4] font-semibold">Kinetic Cyan</span> wings, low-poly <span class="text-[#F97316] font-semibold">Kingfisher Ember</span> chest, mechanical servo joints, and <span class="text-[#0284C7] font-semibold">45-degree</span> spear beak.</span>
               </p>
             </div>
           </div>
@@ -2177,7 +2202,7 @@
 
         <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0A253D]/80 border border-[#F97316]/35 text-xs text-[#CBD5E1]">
           <i class="ph-bold ph-hand-tap text-lg text-[#F97316]"></i>
-          <span><strong class="text-[#F97316]">Interaksi:</strong> Tahan (Long-Press) atau klik tombol cerita untuk membaca kisah di balik layar.</span>
+          <span data-i18n-html="archive_hint"><strong class="text-[#F97316]">Interaction:</strong> Long-press or click the story button to read the story behind each moment.</span>
         </div>
       </div>
 
@@ -2189,22 +2214,22 @@
            ======================================================================= -->
       <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1" role="tablist" aria-label="Kategori Dokumentasi">
         <button data-cat="semua" role="tab" aria-selected="true" class="tab-btn btn-ghost-pill active-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-bold">
-          Semua Arsip (21)
+          <span data-i18n="tab_all">All Archives (21)</span>
         </button>
         <button data-cat="organisasi" role="tab" aria-selected="false" class="tab-btn btn-ghost-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold">
-          Organisasi (5)
+          <span data-i18n="tab_org">Organizations (5)</span>
         </button>
         <button data-cat="panitia" role="tab" aria-selected="false" class="tab-btn btn-ghost-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold">
-          Panitia Event (9)
+          <span data-i18n="tab_event">Event Committees (9)</span>
         </button>
         <button data-cat="project" role="tab" aria-selected="false" class="tab-btn btn-ghost-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold">
-          Project IT (1)
+          <span data-i18n="tab_project">IT Projects (1)</span>
         </button>
         <button data-cat="pengalaman" role="tab" aria-selected="false" class="tab-btn btn-ghost-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold">
-          Pengalaman (2)
+          <span data-i18n="tab_exp">Experience (2)</span>
         </button>
         <button data-cat="healing" role="tab" aria-selected="false" class="tab-btn btn-ghost-pill shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold">
-          Healing &amp; Outdoor (4)
+          <span data-i18n="tab_healing">Healing &amp; Outdoor (4)</span>
         </button>
       </div>
 
@@ -2219,15 +2244,15 @@
       <div id="gallery-load-more-container" class="mt-10 flex flex-col items-center justify-center gap-3">
         <button id="gallery-see-more-btn" type="button" class="btn-ghost-pill px-8 py-3.5 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-xl group hover:border-[#F97316] hover:text-[#F97316] transition-all">
           <i class="ph-bold ph-plus-circle text-lg text-[#06B6D4] group-hover:text-[#F97316] group-hover:rotate-90 transition-all duration-300"></i>
-          <span id="gallery-see-more-text">Muat 3 Baris Berikutnya (See More)</span>
+          <span id="gallery-see-more-text">Load Next 3 Rows (See More)</span>
           <span id="gallery-count-badge" class="tech-badge tech-badge-ember text-[11px] ml-1">6 / 21</span>
         </button>
 
         <div id="gallery-all-loaded" class="hidden flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-[#CBD5E1] bg-[#041524]/70 px-5 py-2.5 rounded-full border border-[#0284C7]/30 backdrop-blur-sm">
           <i class="ph-fill ph-check-circle text-[#06B6D4] text-base"></i>
-          <span>Seluruh arsip telah ditampilkan</span>
+          <span data-i18n="archive_all_loaded">All archives are now displayed</span>
           <button id="gallery-collapse-btn" type="button" class="ml-2 text-[#F97316] hover:text-[#F8FAFC] hover:underline font-bold cursor-pointer transition-colors">
-            [ Ciutkan ke 2 Baris ]
+            <span data-i18n="archive_collapse">[ Collapse to 2 Rows ]</span>
           </button>
         </div>
       </div>
@@ -2247,7 +2272,7 @@
           </div>
         </div>
         <p class="text-xs sm:text-sm text-[#CBD5E1] max-w-md">
-          Pemetaan kapabilitas praktis (<span class="text-[#F97316] font-bold">4 Blok = Core Focus</span>, <span class="text-[#06B6D4] font-bold">3 Blok = Practitioner</span>, <span class="text-[#0284C7] font-bold">2 Blok = Fundamental</span>).
+          <span data-i18n-html="skill_sub">Practical capability mapping (<span class="text-[#F97316] font-bold">4 Blocks = Core Focus</span>, <span class="text-[#06B6D4] font-bold">3 Blocks = Practitioner</span>, <span class="text-[#0284C7] font-bold">2 Blocks = Fundamental</span>).</span>
         </p>
       </div>
 
@@ -2418,19 +2443,19 @@
         <div class="lg:col-span-6 space-y-4">
           <span class="tech-badge tech-badge-ember">3D TELEMETRY // INTERACTIVE NODE</span>
           <h3 class="text-2xl sm:text-3xl font-display font-bold text-[#F8FAFC] leading-tight">
-            Orkestrasi <span class="glow-ember">Tactical Product</span> &amp; Arsitektur <span class="glow-cyan">AI / Cloud</span>
+            <span data-i18n-html="orb_title">Orchestrating <span class="glow-ember">Tactical Product</span> &amp; <span class="glow-cyan">AI / Cloud</span> Architecture</span>
           </h3>
           <p class="text-sm text-[#CBD5E1] leading-relaxed">
-            Setiap titik simpul pada inti taktis di samping merepresentasikan keterhubungan antara dokumen kebutuhan produk (PRD), eksekusi kode, reliabilitas cloud, dan penyelarasan tim. Geser kursor pada kanvas 3D untuk memutar orbit matriks.
+            <span data-i18n="orb_desc">Every node on the tactical core represents the link between product requirement specs (PRDs), code execution, cloud reliability, and team alignment. Drag or hover over the 3D canvas to orbit the matrix.</span>
           </p>
           <div class="grid grid-cols-3 gap-3 pt-2">
             <div class="p-3 rounded-2xl bg-[#041524]/85 border border-[#0284C7]/35 text-center">
               <div class="text-xl sm:text-2xl font-display font-bold text-[#F97316]">21</div>
-              <div class="text-[11px] font-mono text-[#CBD5E1]">Arsip Dokumentasi</div>
+              <div class="text-[11px] font-mono text-[#CBD5E1]"><span data-i18n="stat_archives">Archive Logs</span></div>
             </div>
             <div class="p-3 rounded-2xl bg-[#041524]/85 border border-[#06B6D4]/35 text-center">
               <div class="text-xl sm:text-2xl font-display font-bold text-[#06B6D4]">3</div>
-              <div class="text-[11px] font-mono text-[#CBD5E1]">Pilar Kompetensi</div>
+              <div class="text-[11px] font-mono text-[#CBD5E1]"><span data-i18n="stat_pillars">Core Pillars</span></div>
             </div>
             <div class="p-3 rounded-2xl bg-[#041524]/85 border border-[#F97316]/35 text-center">
               <div class="text-xl sm:text-2xl font-display font-bold text-[#F8FAFC]">45°</div>
@@ -2457,7 +2482,7 @@
         <span>— Tactical Catalyst • Kingfisher Design System</span>
       </div>
       <div class="font-mono text-[11px] text-[#06B6D4]">
-        "Map the sky, strike the target." • Hiduplah seperti Larry
+        <span data-i18n="footer_motto">&ldquo;Map the sky, strike the target.&rdquo; &bull; Live like Larry</span>
       </div>
     </footer>
 
@@ -3467,27 +3492,51 @@
     // =========================================================================
     // [EDITABLE KRUSIAL]: 3. SIGNATURE FEATURE #1: TYPEWRITER ROLE INDICATOR
     // =========================================================================
-    const roles = [
-      "Tactical Builder",
-      "IT Product Manager",
-      "AI/ML & Cloud Technologist",
-      "Co-Lead GemiDjati"
-    ];
+    const ROLES_I18N = {
+      en: [
+        "Tactical Builder",
+        "IT Product Manager",
+        "AI/ML & Cloud Technologist",
+        "Co-Lead GemiDjati"
+      ],
+      id: [
+        "Tactical Builder",
+        "IT Product Manager",
+        "Teknolog AI/ML & Cloud",
+        "Co-Lead GemiDjati"
+      ]
+    };
+
+    window.__portfolioLang = (function () {
+      try {
+        const saved = localStorage.getItem("opik_portfolio_lang");
+        return saved === "id" || saved === "en" ? saved : "en";
+      } catch (_) {
+        return "en";
+      }
+    })();
 
     let currentRoleIndex = 0;
     let currentCharIndex = 0;
     let isDeleting = false;
+    let typewriterTimer = null;
     const typingSpeed = 75;
     const pauseTime = 1700;
     const textTarget = document.getElementById("role-text");
 
+    function getActiveRoles() {
+      return ROLES_I18N[window.__portfolioLang] || ROLES_I18N.en;
+    }
+
     function typeWriter() {
       if (!textTarget) return;
+      const roles = getActiveRoles();
+      if (currentRoleIndex >= roles.length) currentRoleIndex = 0;
       const currentWord = roles[currentRoleIndex];
 
       if (isDeleting) {
-        textTarget.textContent = currentWord.substring(0, currentCharIndex - 1);
-        currentCharIndex--;
+        textTarget.textContent = currentWord.substring(0, Math.max(0, currentCharIndex - 1));
+        currentCharIndex = Math.max(0, currentCharIndex - 1);
       } else {
         textTarget.textContent = currentWord.substring(0, currentCharIndex + 1);
         currentCharIndex++;
@@ -3495,19 +3544,29 @@
 
       if (!isDeleting && currentCharIndex === currentWord.length) {
         isDeleting = true;
-        setTimeout(typeWriter, pauseTime);
+        typewriterTimer = setTimeout(typeWriter, pauseTime);
         return;
       }
 
       if (isDeleting && currentCharIndex === 0) {
         isDeleting = false;
         currentRoleIndex = (currentRoleIndex + 1) % roles.length;
-        setTimeout(typeWriter, 320);
+        typewriterTimer = setTimeout(typeWriter, 320);
         return;
       }
 
       const speed = isDeleting ? typingSpeed / 2 : typingSpeed;
-      setTimeout(typeWriter, speed);
+      typewriterTimer = setTimeout(typeWriter, speed);
+    }
+
+    function resetTypewriterForLang() {
+      if (typewriterTimer) clearTimeout(typewriterTimer);
+      const roles = getActiveRoles();
+      currentRoleIndex = 0;
+      currentCharIndex = roles[0].length;
+      isDeleting = true;
+      if (textTarget) textTarget.textContent = roles[0];
+      typewriterTimer = setTimeout(typeWriter, pauseTime);
     }
 
     // =========================================================================
@@ -3721,10 +3780,134 @@
     let currentGalleryCategory = "semua";
     let currentVisibleCount = INITIAL_ROW_ITEMS;
 
+    // English translations for all 21 archive & documentation items
+    const GALLERY_EN = {
+      1: {
+        title: "Head of Religious Affairs, OSIS SMAN 12 Bandung 2023–2024",
+        tag: "ORGANIZATION // OSIS",
+        story: "Led and coordinated all religious activities and student programs across SMAN 12 Bandung for the 2023–2024 term."
+      },
+      2: {
+        title: "General Treasurer, Greenify SMAN 12 Bandung 2023–2024",
+        tag: "ORGANIZATION // GREENIFY",
+        story: "Responsible for managing, budgeting, and recording financial reports for the Greenify organization at SMAN 12 Bandung (2023–2024)."
+      },
+      3: {
+        title: "Tarbiyah Member, KURMA NHDY SMAN 12 Bandung 2022–2024",
+        tag: "ORGANIZATION // KURMA NHDY",
+        story: "Executed and supported religious mentoring (tarbiyah) programs in KURMA NHDY SMAN 12 Bandung from 2022 to 2024."
+      },
+      4: {
+        title: "Member, Disciplinary Commission, Informatics UIN SGD Bandung 2026–2027",
+        tag: "ORGANIZATION // KOMDIS",
+        story: "Tasked with upholding order, enforcing discipline, and overseeing compliance with organizational regulations in the Informatics Department at UIN Sunan Gunung Djati Bandung (2026–2027)."
+      },
+      5: {
+        title: "Independence Day Committee, Karang Taruna RW 11 2024–2026",
+        tag: "EVENT // COMMITTEE",
+        story: "Planned and organized the annual Indonesian Independence Day celebrations for the RW 11 community from 2024 to 2026."
+      },
+      6: {
+        title: "Visual Designer, Ramadhan 1447H Syabaab Al-Muhajirin 2026",
+        tag: "EVENT // CREATIVE & DESIGN",
+        story: "Designed visual media and campaign graphics for Ramadhan 1447H activities with Syabaab Al-Muhajirin in 2026."
+      },
+      7: {
+        title: "Ice Pop Micro-Business (Es Mambo)",
+        tag: "EXPERIENCE // ENTREPRENEURSHIP",
+        story: "Ran a small independent ice pop business to sharpen hands-on entrepreneurship, sales, and cashflow skills."
+      },
+      8: {
+        title: "Dana Play Store Review Sentiment Analysis Project",
+        tag: "PROJECT // DATA & NLP",
+        story: "Data processing and NLP project analyzing and classifying user review sentiment for the Dana app on the Google Play Store."
+      },
+      9: {
+        title: "Event Lead, E-Sport Evolvatic 2025",
+        tag: "EVENT // LEADERSHIP",
+        story: "Led and coordinated the entire series of events for the E-Sport Evolvatic tournament in 2025."
+      },
+      10: {
+        title: "Head of Sports Division, Informatics UIN SGD Class of 2025",
+        tag: "ORGANIZATION // SPORTS",
+        story: "Led and coordinated sports activities and competitions for Informatics students of class 2025 at UIN Sunan Gunung Djati Bandung."
+      },
+      11: {
+        title: "Public Relations Member, Art and Sport Competition UIN SGD 2026",
+        tag: "EVENT // PR & COMMS",
+        story: "Handled publications and public relations for the Art and Sport Competition at UIN Sunan Gunung Djati Bandung in 2026."
+      },
+      12: {
+        title: "MC, AKSI 2024 Islamic Studies Competition, SMAN 12 Bandung",
+        tag: "EVENT // PUBLIC SPEAKING",
+        story: "Served as Master of Ceremony guiding the flow of the AKSI 2024 Islamic Education competition at SMAN 12 Bandung."
+      },
+      13: {
+        title: "CTF Competition Coordinator Member, IT Fair 2026",
+        tag: "EVENT // CTF COMPETITION",
+        story: "Assisted the coordinator in planning, managing, and running the Capture The Flag (CTF) competition at IT Fair 2026."
+      },
+      14: {
+        title: "Event Division Member, Informatics Futsal Competition",
+        tag: "EVENT // EVENT MANAGEMENT",
+        story: "Drafted the event rundown and coordinated live operations during the Informatics Futsal Competition."
+      },
+      15: {
+        title: "Group Mentor (Nakula), MPLS SMAN 12 Bandung 2024",
+        tag: "EVENT // MENTORSHIP",
+        story: "Guided, mentored, and supported incoming students in the Nakula group throughout the 2024 school orientation program (MPLS) at SMAN 12 Bandung."
+      },
+      16: {
+        title: "Head of Logistics, Rihlah KURMA NHDY 2024",
+        tag: "EVENT // LOGISTICS",
+        story: "Managed procurement and distribution of all logistics and equipment needed for Rihlah KURMA NHDY in 2024."
+      },
+      17: {
+        title: "Mount Kerenceng Hike 2025",
+        tag: "HEALING // HIKING",
+        story: "A 2025 hiking trip to Mount Kerenceng for outdoor recreation and mental reset."
+      },
+      18: {
+        title: "Mount Manglayang Hike via Batu Beureum 2026",
+        tag: "HEALING // HIKING",
+        story: "A 2026 hiking trip up Mount Manglayang via the Batu Beureum trail to recharge outdoors."
+      },
+      19: {
+        title: "Mount Artapela Hike 2026",
+        tag: "HEALING // OUTDOOR",
+        story: "An outdoor hiking and summit adventure at Mount Artapela in 2026."
+      },
+      20: {
+        title: "Mount Puntang Camping 2024",
+        tag: "HEALING // CAMPING",
+        story: "A 2024 camping trip at Mount Puntang for relaxation, nature, and recharging."
+      },
+      21: {
+        title: "P5 Project — Handcrafted Perfume",
+        tag: "EXPERIENCE // P5 PROJECT",
+        story: "Completed the P5 student profile project by formulating, designing, and producing a handcrafted perfume product."
+      }
+    };
+
+    function getLocalizedGalleryItem(item) {
+      if (window.__portfolioLang === "en" && GALLERY_EN[item.no]) {
+        const en = GALLERY_EN[item.no];
+        return { ...item, title: en.title, tag: en.tag, story: en.story };
+      }
+      return item;
+    }
+
     // Helper Card Template HTML
-    function createGalleryCardHTML(item) {
+    function createGalleryCardHTML(rawItem) {
+      const item = getLocalizedGalleryItem(rawItem);
+      const isEn = window.__portfolioLang === "en";
+      const ariaHint = isEn
+        ? `${item.title}. Hold or click the story button to read more.`
+        : `${item.title}. Tahan atau klik tombol cerita untuk membaca kisah.`;
+      const btnLabel = isEn ? "Hold / Story" : "Tahan / Cerita";
+      const closeLabel = isEn ? "Release / Click to close" : "Lepas / Klik untuk menutup";
       return `
-        <article class="long-press-card kingfisher-glass spotlight-card relative rounded-2xl overflow-hidden group cursor-pointer select-none flex flex-col justify-between" oncontextmenu="return false;" tabindex="0" aria-label="${item.title}. Tahan atau klik tombol cerita untuk membaca kisah.">
+        <article class="long-press-card kingfisher-glass spotlight-card relative rounded-2xl overflow-hidden group cursor-pointer select-none flex flex-col justify-between" oncontextmenu="return false;" tabindex="0" aria-label="${ariaHint}">
           <!-- Top Hold Progress Indicator -->
           <div class="hold-progress-bar"></div>
 
@@ -3747,7 +3930,7 @@
             <!-- Hold Hint Pill -->
             <button type="button" class="toggle-story-btn pointer-events-auto absolute top-3 right-3 bg-[#041524]/85 backdrop-blur-md border border-[#0284C7]/45 hover:border-[#F97316] text-[#F8FAFC] text-[10px] font-mono font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 transition-colors">
               <i class="ph-bold ph-hand-tap text-[#F97316]"></i>
-              <span>Tahan / Cerita</span>
+              <span>${btnLabel}</span>
             </button>
 
             <!-- Story Reveal Overlay -->
@@ -3757,7 +3940,7 @@
               <p class="text-xs sm:text-sm text-[#F8FAFC] leading-relaxed font-medium">
                 "${item.story}"
               </p>
-              <span class="mt-4 text-[10px] font-mono uppercase tracking-widest text-[#F97316]">Lepas / Klik untuk menutup</span>
+              <span class="mt-4 text-[10px] font-mono uppercase tracking-widest text-[#F97316]">${closeLabel}</span>
             </div>
           </div>
 
@@ -3770,10 +3953,10 @@
       `;
     }
 
-    function renderGallery(category, isAppend = false) {
+    function renderGallery(category, isAppend = false, keepVisibleCount = false) {
       if (!isAppend) {
         currentGalleryCategory = category;
-        currentVisibleCount = INITIAL_ROW_ITEMS;
+        if (!keepVisibleCount) currentVisibleCount = INITIAL_ROW_ITEMS;
       }
 
       const allItems = galleryData[currentGalleryCategory] || [];
@@ -3834,7 +4017,7 @@
               if (allLoadedNotice) allLoadedNotice.classList.add("hidden");
               const remaining = totalCount - currentVisibleCount;
               const nextLoad = Math.min(STEP_ROW_ITEMS, remaining);
-              if (seeMoreText) seeMoreText.textContent = `Muat 3 Baris Berikutnya (+${nextLoad} Kegiatan)`;
+              if (seeMoreText) seeMoreText.textContent = window.__portfolioLang === "en" ? `Load Next 3 Rows (+${nextLoad} Items)` : `Muat 3 Baris Berikutnya (+${nextLoad} Kegiatan)`;
               if (countBadge) countBadge.textContent = `${currentVisibleCount} / ${totalCount}`;
             }
           }
@@ -4368,7 +4551,7 @@
         overlay.classList.toggle("is-open", open);
         overlay.setAttribute("aria-hidden", String(!open));
         toggleBtn.setAttribute("aria-expanded", String(open));
-        toggleBtn.setAttribute("aria-label", open ? "Tutup Menu Navigasi" : "Buka Menu Navigasi");
+        toggleBtn.setAttribute("aria-label", window.__portfolioLang === "en" ? (open ? "Close Navigation Menu" : "Open Navigation Menu") : (open ? "Tutup Menu Navigasi" : "Buka Menu Navigasi"));
         if (toggleLabel) toggleLabel.textContent = open ? "CLOSE" : "MENU";
 
         if (lenisInstance) {
@@ -5045,6 +5228,180 @@
       } else {
         setupEditableTexts();
         setupSkillMatrixControls();
+      }
+    })();
+
+    // =========================================================================
+    // 11. BILINGUAL LANGUAGE ENGINE (EN DEFAULT ⇄ ID) WITH LOCALSTORAGE SYNC
+    // =========================================================================
+    (function initLanguageSwitcher() {
+      const I18N = {
+        en: {
+          page_title: "Lutfi Alhamsyah (Opik) | Tactical Builder & Product-Minded Technologist",
+          nav_home: "Home",
+          nav_about: "Identity",
+          nav_archive: "Archives",
+          nav_skills: "Skills",
+          nav_esc: "ESC TO CLOSE",
+          live_status: "Click text to edit • Click skill bars (1–4) to adjust level",
+          live_copy: "Copy JSON",
+          live_done: "Done",
+          pond_intro: "hello, it’s",
+          pond_sub: "tactical builder & product-minded technologist — exploring AI, Cloud, UI/UX & creative tech on the internet",
+          pond_hint: "click the water to ripple & call the koi",
+          pond_cue: "view profile & work",
+          profile_bio: '<strong class="text-[#F8FAFC]">Tactical Builder &amp; Product-Minded Technologist.</strong> Mapping the big picture of systems, aligning ideas, and executing AI, Cloud, and UI/UX solutions with high precision.',
+          profile_edu: "Informatics Engineering Student at UIN Sunan Gunung Djati Bandung & Co-Lead GemiDjati",
+          profile_motto: "“Map the sky, strike the target.” — Live like Larry: take bold risks, stay disciplined, and execute ideas all the way through.",
+          cta_cv: "View Curriculum Vitae",
+          cta_explore: "Explore Projects & Archives",
+          highlight_title: "Featured Activity Recap",
+          carousel_hint: "Hover to pause",
+          hl1_title: "OSIS SMAN 12 Bandung",
+          hl1_desc: "Head of Religious Affairs Division (2023–2024), leading school-wide religious programs.",
+          hl2_title: "Greenify SMAN 12 Bandung",
+          hl2_desc: "General Treasurer (2023–2024), managing and recording organization finances.",
+          hl3_title: "Disciplinary Commission IF UIN SGD",
+          hl3_desc: "Term 2026–2027, upholding order, discipline, and organizational compliance.",
+          hl4_title: "Mount Artapela Hike",
+          hl4_desc: "Outdoor hike & summit trip at Mount Artapela for recharging (2026).",
+          about_bio: 'Informatics Engineering student at UIN Sunan Gunung Djati Bandung &amp; Co-Lead of GemiDjati. Focused on building digital products that are <strong class="text-[#F8FAFC]">architecturally sharp and visually intuitive</strong> — combining AI/ML, Cloud Computing, and IT Product Management. I map the full problem landscape, align the team, and dive straight into high-precision execution without getting stuck in empty theory.',
+          pillar1_desc: "Orchestrating team workflows, crafting precise PRDs & Gantt charts, and shipping products on target.",
+          pillar2_desc: "Designing workflow automation, multi-agent AI systems, and resilient, scalable cloud infrastructure.",
+          pillar3_desc: "Distilling complex systems into sharp, aerodynamic, and intuitive visual interfaces.",
+          orix_caption: 'Move your cursor or click the mascot to see the articulated <span class="text-[#06B6D4] font-semibold">Kinetic Cyan</span> wings, low-poly <span class="text-[#F97316] font-semibold">Kingfisher Ember</span> chest, mechanical servo joints, and <span class="text-[#0284C7] font-semibold">45-degree</span> spear beak.',
+          archive_hint: '<strong class="text-[#F97316]">Interaction:</strong> Long-press or click the story button to read the story behind each moment.',
+          tab_all: "All Archives (21)",
+          tab_org: "Organizations (5)",
+          tab_event: "Event Committees (9)",
+          tab_project: "IT Projects (1)",
+          tab_exp: "Experience (2)",
+          tab_healing: "Healing & Outdoor (4)",
+          archive_all_loaded: "All archives are now displayed",
+          archive_collapse: "[ Collapse to 2 Rows ]",
+          skill_sub: 'Practical capability mapping (<span class="text-[#F97316] font-bold">4 Blocks = Core Focus</span>, <span class="text-[#06B6D4] font-bold">3 Blocks = Practitioner</span>, <span class="text-[#0284C7] font-bold">2 Blocks = Fundamental</span>).',
+          orb_title: 'Orchestrating <span class="glow-ember">Tactical Product</span> &amp; <span class="glow-cyan">AI / Cloud</span> Architecture',
+          orb_desc: "Every node on the tactical core represents the link between product requirement specs (PRDs), code execution, cloud reliability, and team alignment. Drag or hover over the 3D canvas to orbit the matrix.",
+          stat_archives: "Archive Logs",
+          stat_pillars: "Core Pillars",
+          footer_motto: "“Map the sky, strike the target.” • Live like Larry"
+        },
+        id: {
+          page_title: "Lutfi Alhamsyah (Opik) | Tactical Builder & Product-Minded Technologist",
+          nav_home: "Home",
+          nav_about: "Identitas",
+          nav_archive: "Arsip",
+          nav_skills: "Skills",
+          nav_esc: "ESC UNTUK TUTUP",
+          live_status: "Klik teks untuk ubah • Klik balok skill (1–4) untuk atur level",
+          live_copy: "Salin JSON",
+          live_done: "Selesai",
+          pond_intro: "halo, ini",
+          pond_sub: "tactical builder & product-minded technologist — menjelajahi AI, Cloud, UI/UX & teknologi kreatif di internet",
+          pond_hint: "klik air untuk riak & memanggil koi",
+          pond_cue: "lihat profil & karya",
+          profile_bio: '<strong class="text-[#F8FAFC]">Tactical Builder &amp; Product-Minded Technologist.</strong> Membaca peta besar sistem, menyatukan ide, dan mengeksekusi solusi digital berbasis AI, Cloud, dan UI/UX dengan presisi tinggi.',
+          profile_edu: "Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung & Co-Lead GemiDjati",
+          profile_motto: "“Map the sky, strike the target.” — Hiduplah seperti Larry: berani ambil risiko, disiplin, dan langsung mengeksekusi ide sampai tuntas.",
+          cta_cv: "Akses Curriculum Vitae",
+          cta_explore: "Eksplorasi Proyek & Arsip",
+          highlight_title: "Recap Sorotan Kegiatan",
+          carousel_hint: "Hover untuk jeda otomatis",
+          hl1_title: "OSIS SMAN 12 Bandung",
+          hl1_desc: "Ketua Seksi Bidang Agama (2023–2024), memimpin seluruh program kegiatan keagamaan.",
+          hl2_title: "Greenify SMAN 12 Bandung",
+          hl2_desc: "Bendahara Umum (2023–2024), mengelola dan mencatat laporan keuangan organisasi.",
+          hl3_title: "Komisi Disiplin IF UIN SGD",
+          hl3_desc: "Periode 2026–2027, menjaga ketertiban, kedisiplinan, & pengawasan aturan organisasi.",
+          hl4_title: "Hiking Gunung Artapela",
+          hl4_desc: "Kegiatan outdoor & pendakian Gunung Artapela sebagai sarana rekreasi diri (2026).",
+          about_bio: 'Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati. Fokus membangun produk digital yang <strong class="text-[#F8FAFC]">tajam secara arsitektur dan intuitif secara visual</strong> — menggabungkan AI/ML, Cloud Computing, dan IT Product Management. Memahami peta besar masalah secara utuh, menyelaraskan tim, lalu menukik mengeksekusi solusi dengan kecepatan dan akurasi tinggi tanpa terjebak teori kosong.',
+          pillar1_desc: "Mengorkestrasi alur kerja tim, menyusun PRD & Gantt Chart presisi, dan memastikan produk rilis tepat sasaran.",
+          pillar2_desc: "Merancang otomasi alur kerja, sistem multi-agent AI, dan infrastruktur cloud yang tangguh serta terukur.",
+          pillar3_desc: "Menyederhanakan kompleksitas sistem menjadi antarmuka visual yang tajam, aerodinamis, dan intuitif.",
+          orix_caption: 'Gerakkan kursor atau klik maskot untuk melihat artikulasi sayap <span class="text-[#06B6D4] font-semibold">Kinetic Cyan</span>, dada low-poly <span class="text-[#F97316] font-semibold">Kingfisher Ember</span>, sendi servo mekanis, dan paruh tombak panah <span class="text-[#0284C7] font-semibold">45 derajat</span>.',
+          archive_hint: '<strong class="text-[#F97316]">Interaksi:</strong> Tahan (Long-Press) atau klik tombol cerita untuk membaca kisah di balik layar.',
+          tab_all: "Semua Arsip (21)",
+          tab_org: "Organisasi (5)",
+          tab_event: "Panitia Event (9)",
+          tab_project: "Project IT (1)",
+          tab_exp: "Pengalaman (2)",
+          tab_healing: "Healing & Outdoor (4)",
+          archive_all_loaded: "Seluruh arsip telah ditampilkan",
+          archive_collapse: "[ Ciutkan ke 2 Baris ]",
+          skill_sub: 'Pemetaan kapabilitas praktis (<span class="text-[#F97316] font-bold">4 Blok = Core Focus</span>, <span class="text-[#06B6D4] font-bold">3 Blok = Practitioner</span>, <span class="text-[#0284C7] font-bold">2 Blok = Fundamental</span>).',
+          orb_title: 'Orkestrasi <span class="glow-ember">Tactical Product</span> &amp; Arsitektur <span class="glow-cyan">AI / Cloud</span>',
+          orb_desc: "Setiap titik simpul pada inti taktis di samping merepresentasikan keterhubungan antara dokumen kebutuhan produk (PRD), eksekusi kode, reliabilitas cloud, dan penyelarasan tim. Geser kursor pada kanvas 3D untuk memutar orbit matriks.",
+          stat_archives: "Arsip Dokumentasi",
+          stat_pillars: "Pilar Kompetensi",
+          footer_motto: "“Map the sky, strike the target.” • Hiduplah seperti Larry"
+        }
+      };
+
+      const btnEn = document.getElementById("lang-btn-en");
+      const btnId = document.getElementById("lang-btn-id");
+
+      function updateToggleButtons(lang) {
+        const activeClasses = ["bg-[#F97316]", "text-[#041524]", "shadow-[0_0_12px_rgba(249,115,22,0.45)]"];
+        const idleClasses = ["text-[#CBD5E1]", "hover:text-[#F8FAFC]"];
+        [[btnEn, "en"], [btnId, "id"]].forEach(([btn, code]) => {
+          if (!btn) return;
+          const isActive = lang === code;
+          btn.setAttribute("aria-pressed", String(isActive));
+          activeClasses.forEach((c) => btn.classList.toggle(c, isActive));
+          idleClasses.forEach((c) => btn.classList.toggle(c, !isActive));
+        });
+      }
+
+      window.applyPortfolioLanguage = function (lang, opts = {}) {
+        const nextLang = lang === "id" ? "id" : "en";
+        window.__portfolioLang = nextLang;
+        try {
+          localStorage.setItem("opik_portfolio_lang", nextLang);
+        } catch (_) {}
+
+        document.documentElement.lang = nextLang;
+        const dict = I18N[nextLang];
+        if (dict.page_title) document.title = dict.page_title;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        updateToggleButtons(nextLang);
+
+        if (opts.refreshDynamic !== false) {
+          if (typeof resetTypewriterForLang === "function") resetTypewriterForLang();
+          // Re-render gallery keeping current tab & visible count
+          if (typeof renderGallery === "function") {
+            renderGallery(currentGalleryCategory, false, true);
+          }
+        }
+      };
+
+      if (btnEn) {
+        btnEn.addEventListener("click", () => {
+          window.applyPortfolioLanguage("en");
+          if (typeof window.playTacticalSfx === "function") window.playTacticalSfx("open");
+        });
+      }
+      if (btnId) {
+        btnId.addEventListener("click", () => {
+          window.applyPortfolioLanguage("id");
+          if (typeof window.playTacticalSfx === "function") window.playTacticalSfx("open");
+        });
+      }
+
+      // Apply initial language immediately (default: English)
+      window.applyPortfolioLanguage(window.__portfolioLang, { refreshDynamic: false });
+      if (typeof renderGallery === "function") {
+        renderGallery(currentGalleryCategory, false, true);
       }
     })();
   </script>
