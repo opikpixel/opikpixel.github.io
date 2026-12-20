@@ -7,10 +7,10 @@
   <meta name="description" content="Lutfi Alhamsyah (Opik) — Tactical Builder & Product-Minded Technologist. Membaca peta besar sistem, menyatukan ide, dan mengeksekusi solusi digital berbasis AI, Cloud, dan UI/UX dengan presisi tinggi." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -94,15 +94,71 @@
       background-color: #041524;
     }
 
-    /* Canvas WebGL Background 3D */
+    /* Canvas Tactical Kingfisher Interactive Koi Pond */
     #webgl-bg {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
       z-index: 2;
+      display: block;
+    }
+
+    /* Full-Viewport Text-Only Interactive Pond Hero */
+    #pond-hero {
+      position: relative;
+      width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1.5rem 3.5rem;
+      user-select: none;
+    }
+
+    .pond-serif-intro {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 18px rgba(4, 21, 36, 0.85), 0 0 24px rgba(6, 182, 212, 0.35);
+    }
+
+    .pond-hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 0.94;
+      color: rgba(248, 250, 252, 0.95);
+      text-shadow:
+        0 6px 32px rgba(3, 17, 30, 0.72),
+        0 0 42px rgba(6, 182, 212, 0.22);
+    }
+
+    .pond-hero-sub {
+      text-shadow: 0 2px 16px rgba(3, 17, 30, 0.92);
+    }
+
+    @keyframes pondCueFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .pond-cue-arrow {
+      animation: pondCueFloat 2.6s ease-in-out infinite;
+    }
+    .pond-hint-fade {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .pond-hint-fade.is-dismissed {
+      opacity: 0 !important;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pond-cue-arrow { animation: none; }
     }
 
     main {
@@ -951,12 +1007,12 @@
   </style>
 </head>
 
-<body class="text-[#CBD5E1] min-h-screen flex flex-col items-center justify-start antialiased selection:bg-[#F97316] selection:text-[#041524] pt-4 pb-16 px-4 sm:px-8">
+<body class="text-[#CBD5E1] min-h-screen flex flex-col items-center justify-start antialiased selection:bg-[#F97316] selection:text-[#041524] pb-16 px-4 sm:px-8">
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress-bar"></div>
 
-  <!-- 3D Interactive Mecha Shards & Slipstream Particles (Three.js) -->
+  <!-- Interactive Tactical Kingfisher Koi Pond Background (Canvas 2D) -->
   <canvas id="webgl-bg" aria-hidden="true"></canvas>
 
   <!-- Aerodynamic Kinetic Cursor Ribbon Trail -->
@@ -965,7 +1021,7 @@
   <!-- =========================================================================
        [EDITABLE KRUSIAL: TOP FLOATING NAVBAR — MINIMALIST LUSION + 3-LINE MENU]
        ========================================================================= -->
-  <header class="sticky top-4 inset-x-0 z-50 w-full max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 mb-4 pointer-events-none">
+  <header class="fixed top-4 inset-x-0 z-50 w-full max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 pointer-events-none">
     <!-- Brand Logo & Orix Mecha Kingfisher Mascot (Left) -->
     <a href="#home" class="magnetic-btn pointer-events-auto flex items-center gap-2.5 py-2 px-4 rounded-full kingfisher-glass text-xs font-mono border border-[#0284C7]/40 shadow-lg group">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="45 25 425 425" fill="none" class="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-x-0.5 group-hover:translate-y-0.5" aria-label="Orix Tactical Mecha Kingfisher Logo">
@@ -1140,205 +1196,250 @@
   <main class="w-full max-w-6xl mx-auto flex flex-col items-center space-y-24">
 
     <!-- =========================================================================
-         1. HERO SECTION (HERO-CENTRIC APPROACH — TACTICAL CATALYST KINGFISHER)
+         1. HERO SECTION (INTERACTIVE KINGFISHER POND + PROFILE CARD BELOW)
          ========================================================================= -->
-    <section id="home" class="w-full flex flex-col items-center space-y-8 pt-2">
+    <section id="home" class="w-full flex flex-col items-center space-y-12">
 
-      <!-- Minimalist Glass Ticker Bar (Continuous Marquee) -->
-      <div class="w-full max-w-4xl mx-auto rounded-full kingfisher-glass border border-[#0284C7]/35 px-4 py-2.5 overflow-hidden select-none kinetic-marquee-wrapper" aria-hidden="true">
-        <div class="marquee-track-left items-center text-xs sm:text-sm font-display font-medium tracking-[0.18em] uppercase text-[#F8FAFC]/90 leading-none">
-          <div class="flex items-center gap-5 px-3">
-            <span>Lutfi Alhamsyah</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
-            <span class="text-[#CBD5E1]">Tactical Builder</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
-            <span>IT Product Manager</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"></span>
-            <span class="text-[#CBD5E1]">AI &amp; Cloud</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
-            <span>Orix Kingfisher</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
+      <!-- 1A. FULL-VIEWPORT TEXT-ONLY INTERACTIVE POND ENTRANCE
+           (Hanya tulisan di atas kolam interaktif — card foto ada di bawah kolam) -->
+      <div id="pond-hero" class="text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center space-y-4 pointer-events-none">
+          <p class="pond-serif-intro text-2xl sm:text-3xl text-[#E0F2FE]/90">
+            hello, it&rsquo;s
+          </p>
+
+          <!-- Nama Utama di atas Kolam -->
+          <h1 class="pond-hero-title text-6xl sm:text-8xl md:text-[7.25rem]">
+            Lutfi <span class="text-[#F97316]/95 italic font-medium">Opik</span>
+          </h1>
+
+          <!-- Tagline singkat & Typewriter Role -->
+          <p class="pond-hero-sub max-w-xl text-sm sm:text-base font-sans text-[#E2E8F0]/88 tracking-wide leading-relaxed pt-1">
+            tactical builder &amp; product-minded technologist &mdash; exploring AI, Cloud, UI/UX &amp; creative tech on the internet
+          </p>
+
+          <div class="pt-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-mono font-semibold text-[#67E8F9] pond-hero-sub">
+            <span class="text-[#F97316]">&gt;</span>
+            <span id="role-text">Tactical Builder</span>
+            <span class="cursor-block" aria-hidden="true"></span>
           </div>
-          <div class="flex items-center gap-5 px-3">
-            <span>Lutfi Alhamsyah</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
-            <span class="text-[#CBD5E1]">Tactical Builder</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
-            <span>IT Product Manager</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"></span>
-            <span class="text-[#CBD5E1]">AI &amp; Cloud</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
-            <span>Orix Kingfisher</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
-          </div>
+        </div>
+
+        <!-- Subtle interaction hint & Scroll Cue to Profile Card below the pond -->
+        <div class="absolute bottom-8 inset-x-0 flex flex-col items-center gap-3 px-4">
+          <span id="pond-interact-hint" class="pond-hint-fade text-[11px] font-mono tracking-[0.16em] uppercase text-[#BAE6FD]/70 pointer-events-none">
+            klik air untuk riak &amp; memanggil koi
+          </span>
+          <a
+            href="#hero-profile-anchor"
+            class="group pointer-events-auto inline-flex flex-col items-center gap-1.5 text-xs font-mono tracking-[0.2em] uppercase text-[#E0F2FE]/80 hover:text-[#F97316] transition-colors"
+            aria-label="Scroll ke foto profil dan detail portofolio"
+          >
+            <span>lihat profil &amp; karya</span>
+            <i class="ph-bold ph-arrow-down text-base text-[#06B6D4] group-hover:text-[#F97316] pond-cue-arrow"></i>
+          </a>
         </div>
       </div>
 
-      <!-- =======================================================================
-           [EDITABLE KRUSIAL]: HERO CENTERPIECE CARD (FOTO PROFIL, ORIX KINGFISHER & IDENTITAS UTAMA)
-           - Foto profil: ganti file 'FotoProfile.png' pada tag <img> di bawah
-           - Nama: cari <h1> "Lutfi Alhamsyah"
-           - Tagline: "MAP THE SKY • STRIKE THE TARGET"
-           ======================================================================= -->
-      <div class="relative w-full max-w-md sm:max-w-lg mx-auto">
-        <!-- Ambient Behind-Hero Glow -->
-        <div class="absolute -inset-4 bg-gradient-to-tr from-[#0284C7]/25 via-[#06B6D4]/15 to-[#F97316]/25 rounded-[2rem] blur-2xl pointer-events-none"></div>
+      <!-- 1B. BELOW THE POND: TICKER + CARD FOTO LUTFI + BIO, MOTTO & CTA -->
+      <div id="hero-profile-anchor" class="w-full scroll-mt-24 space-y-10 pt-2">
 
-        <div id="hero-portrait-card" class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden kingfisher-glass cyber-corner-frame group flex items-center justify-center">
-          <!-- Ganti 'FotoProfile.png' jika Anda memiliki file foto profil lain -->
-          <img
-            src="FotoProfile.png"
-            alt="Foto Profil Lutfi Alhamsyah (Opik)"
-            fetchpriority="high"
-            class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';"
-          />
+        <!-- Minimalist Glass Ticker Bar (Continuous Marquee) -->
+        <div class="w-full max-w-4xl mx-auto rounded-full kingfisher-glass border border-[#0284C7]/35 px-4 py-2.5 overflow-hidden select-none kinetic-marquee-wrapper" aria-hidden="true">
+          <div class="marquee-track-left items-center text-xs sm:text-sm font-display font-medium tracking-[0.18em] uppercase text-[#F8FAFC]/90 leading-none">
+            <div class="flex items-center gap-5 px-3">
+              <span>Lutfi Alhamsyah</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
+              <span class="text-[#CBD5E1]">Tactical Builder</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
+              <span>IT Product Manager</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"></span>
+              <span class="text-[#CBD5E1]">AI &amp; Cloud</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
+              <span>Orix Kingfisher</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
+            </div>
+            <div class="flex items-center gap-5 px-3">
+              <span>Lutfi Alhamsyah</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
+              <span class="text-[#CBD5E1]">Tactical Builder</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
+              <span>IT Product Manager</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"></span>
+              <span class="text-[#CBD5E1]">AI &amp; Cloud</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4] shrink-0"></span>
+              <span>Orix Kingfisher</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0"></span>
+            </div>
+          </div>
+        </div>
 
-          <!-- Gradient Vignette Overlay for crisp text readability -->
-          <div class="absolute inset-0 bg-gradient-to-t from-[#041524] via-[#041524]/45 to-transparent"></div>
+        <!-- =======================================================================
+             [EDITABLE KRUSIAL]: PROFILE CARD (FOTO PROFIL, ORIX KINGFISHER & CTA)
+             - Foto profil: ganti file 'FotoProfile.png' pada tag <img> di bawah
+             - Nama lengkap: Lutfi Alhamsyah (Opik)
+             - Tagline: "MAP THE SKY • STRIKE THE TARGET"
+             ======================================================================= -->
+        <div class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-          <!-- Top HUD Badges on Hero Portrait -->
-          <div class="absolute top-5 inset-x-5 flex items-center justify-between z-10">
-            <span class="tech-badge">
-              <i class="ph-bold ph-crosshair text-[#F97316]"></i>
-              <span>ID // OPIKPIXEL</span>
-            </span>
-            <span class="tech-badge tech-badge-ember">
-              <i class="ph-bold ph-lightning"></i>
-              <span>TACTICAL CATALYST</span>
-            </span>
+          <!-- Left: Photo Card (di bawah kolam) -->
+          <div class="relative w-full max-w-sm sm:max-w-md mx-auto lg:mx-0 lg:col-span-5">
+            <!-- Ambient Behind-Card Glow -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-[#0284C7]/25 via-[#06B6D4]/15 to-[#F97316]/25 rounded-[2rem] blur-2xl pointer-events-none"></div>
+
+            <div id="hero-portrait-card" class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden kingfisher-glass cyber-corner-frame group flex items-center justify-center">
+              <!-- Ganti 'FotoProfile.png' jika Anda memiliki file foto profil lain -->
+              <img
+                src="FotoProfile.png"
+                alt="Foto Profil Lutfi Alhamsyah (Opik)"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';"
+              />
+
+              <!-- Gradient Vignette Overlay for crisp text readability -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#041524] via-[#041524]/30 to-transparent"></div>
+
+              <!-- Top HUD Badges on Portrait Card -->
+              <div class="absolute top-5 inset-x-5 flex items-center justify-between z-10">
+                <span class="tech-badge">
+                  <i class="ph-bold ph-crosshair text-[#F97316]"></i>
+                  <span>ID // OPIKPIXEL</span>
+                </span>
+                <span class="tech-badge tech-badge-ember">
+                  <i class="ph-bold ph-lightning"></i>
+                  <span>TACTICAL CATALYST</span>
+                </span>
+              </div>
+
+              <!-- Mascot Badge: Interactive Animated Mecha Low-Poly Kingfisher ("Orix") -->
+              <button
+                id="hero-orix-badge"
+                type="button"
+                aria-label="Klik untuk animasi tukikan Orix The Tactical Kingfisher"
+                class="absolute top-16 right-4 z-10 p-2 rounded-2xl kingfisher-glass border border-[#06B6D4]/50 hover:border-[#F97316] shadow-[0_0_28px_rgba(6,182,212,0.3)] orix-float cursor-pointer group/orix transition-all duration-300"
+                title="Klik untuk 45° Tactical Strike — Orix Mecha Kingfisher"
+              >
+                <svg id="hero-orix-svg" xmlns="http://www.w3.org/2000/svg" viewBox="45 25 425 425" fill="none" class="w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-500 group-hover/orix:scale-110">
+                  <g id="orix-kingfisher-hero">
+                    <g class="orix-mini-wing-far">
+                      <polygon points="165,148 170,81 186,102 193,86 205,108 211,99 221,122 227,117 234,139 240,137 245,158 251,156 251,175 261,176 259,187 268,189 265,199 274,205 270,217 246,223 163,174" fill="url(#wingFeatherFar)" />
+                      <polyline points="170,81 186,102 193,86 205,108 211,99 221,122 227,117 234,139 240,137 245,158 251,156 251,175 261,176 268,189 274,205" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanSoftGlow)" />
+                      <polygon points="169,152 188,174 236,192 246,223 206,222 168,178" fill="url(#farWingArmorGrad)" />
+                      <polyline points="212,185 227,203 222,208" stroke="#F97316" stroke-width="4" stroke-linecap="round" />
+                    </g>
+                    <polygon points="326,348 342,377 370,386 388,381 384,367 346,322" fill="url(#polySpecCyan)" />
+                    <polygon points="306,314 324,308 336,332 324,361 342,381 320,376 316,359 309,326" fill="url(#polyAzureBright)" />
+                    <polygon points="224,274 252,265 272,276 302,292 308,325 318,338 275,336 246,328 217,320 198,298" fill="#F97316" />
+                    <polygon points="245,296 264,302 250,328 222,304" fill="#041524" fill-opacity="0.38" />
+                    <polygon points="252,265 295,254 345,294 362,336 324,308 272,276" fill="url(#polyAzureMid)" />
+                    <polygon points="289,274 304,280 302,286 287,280" fill="#06B6D4" />
+                    <polygon points="175,220 202,219 232,232 230,260 202,286 168,304 134,305 132,282 145,244" fill="url(#polySpecCyan)" />
+                    <polygon points="178,268 200,244 204,270 184,282" fill="#F97316" />
+                    <polygon points="208,252 225,246 217,264" fill="#06B6D4" />
+                    <circle cx="175" cy="276" r="4" fill="#041524" />
+                    <circle cx="176" cy="276" r="2.2" fill="#06B6D4" />
+                    <polygon points="134,305 163,304 176,315 95,407 115,393 64,434 86,374 90,396" fill="url(#beakShaftLight)" />
+                    <line x1="144" y1="316" x2="136" y2="327" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" />
+                    <g class="orix-mini-wing-near">
+                      <polygon points="334,124 438,36 426,70 454,52 435,90 450,81 426,120 441,111 416,147 422,146 398,172 408,174 385,194 395,196 374,212 386,214 366,227 376,229 355,240 367,238 348,250 332,260 284,262 258,254 295,158" fill="url(#wingFeatherNear)" />
+                      <polyline points="438,36 426,70 454,52 435,90 450,81 426,120 441,111 416,147 422,146 398,172 408,174 385,194 395,196 374,212 386,214 366,227 376,229 355,240 367,238 348,252 332,260" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanSoftGlow)" />
+                      <polygon points="282,220 300,175 325,175 316,232 284,262 258,254" fill="url(#polyAzureBright)" />
+                      <polygon points="302,188 314,184 314,190 302,194" fill="#F97316" />
+                      <polygon points="298,225 308,231 306,235 296,229" fill="#F97316" />
+                      <circle cx="275" cy="258" r="13" fill="#041524" stroke="#06B6D4" stroke-width="2.5" />
+                    </g>
+                  </g>
+                </svg>
+                <span class="block text-[9px] font-mono font-bold text-[#06B6D4] group-hover/orix:text-[#F97316] tracking-wider uppercase -mt-1">
+                  ORIX // STRIKE
+                </span>
+              </button>
+
+              <!-- Compact Bottom Caption inside Portrait Card -->
+              <div class="absolute inset-x-0 bottom-5 flex flex-col items-center text-center px-5 z-10">
+                <div class="flex items-center gap-2">
+                  <span class="h-[1px] w-5 bg-[#06B6D4]"></span>
+                  <span class="text-[11px] font-mono font-semibold text-[#06B6D4] tracking-[0.2em] uppercase">
+                    BANDUNG, ID
+                  </span>
+                  <span class="h-[1px] w-5 bg-[#06B6D4]"></span>
+                </div>
+                <p class="mt-1 text-lg sm:text-xl font-display font-bold uppercase tracking-tight text-[#F8FAFC]">
+                  Lutfi Alhamsyah <span class="text-[#F97316]">(Opik)</span>
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- Hero Centerpiece Mascot: Interactive Animated Mecha Low-Poly Kingfisher ("Orix") -->
-          <button
-            id="hero-orix-badge"
-            type="button"
-            aria-label="Klik untuk animasi tukikan Orix The Tactical Kingfisher"
-            class="absolute top-16 right-4 z-10 p-2 rounded-2xl kingfisher-glass border border-[#06B6D4]/50 hover:border-[#F97316] shadow-[0_0_28px_rgba(6,182,212,0.3)] orix-float cursor-pointer group/orix transition-all duration-300"
-            title="Klik untuk 45° Tactical Strike — Orix Mecha Kingfisher"
-          >
-            <svg id="hero-orix-svg" xmlns="http://www.w3.org/2000/svg" viewBox="45 25 425 425" fill="none" class="w-16 h-16 sm:w-20 sm:h-20 transition-transform duration-500 group-hover/orix:scale-110">
-              <g id="orix-kingfisher-hero">
-                <g class="orix-mini-wing-far">
-                  <polygon points="165,148 170,81 186,102 193,86 205,108 211,99 221,122 227,117 234,139 240,137 245,158 251,156 251,175 261,176 259,187 268,189 265,199 274,205 270,217 246,223 163,174" fill="url(#wingFeatherFar)" />
-                  <polyline points="170,81 186,102 193,86 205,108 211,99 221,122 227,117 234,139 240,137 245,158 251,156 251,175 261,176 268,189 274,205" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanSoftGlow)" />
-                  <polygon points="169,152 188,174 236,192 246,223 206,222 168,178" fill="url(#farWingArmorGrad)" />
-                  <polyline points="212,185 227,203 222,208" stroke="#F97316" stroke-width="4" stroke-linecap="round" />
-                </g>
-                <polygon points="326,348 342,377 370,386 388,381 384,367 346,322" fill="url(#polySpecCyan)" />
-                <polygon points="306,314 324,308 336,332 324,361 342,381 320,376 316,359 309,326" fill="url(#polyAzureBright)" />
-                <polygon points="224,274 252,265 272,276 302,292 308,325 318,338 275,336 246,328 217,320 198,298" fill="#F97316" />
-                <polygon points="245,296 264,302 250,328 222,304" fill="#041524" fill-opacity="0.38" />
-                <polygon points="252,265 295,254 345,294 362,336 324,308 272,276" fill="url(#polyAzureMid)" />
-                <polygon points="289,274 304,280 302,286 287,280" fill="#06B6D4" />
-                <polygon points="175,220 202,219 232,232 230,260 202,286 168,304 134,305 132,282 145,244" fill="url(#polySpecCyan)" />
-                <polygon points="178,268 200,244 204,270 184,282" fill="#F97316" />
-                <polygon points="208,252 225,246 217,264" fill="#06B6D4" />
-                <circle cx="175" cy="276" r="4" fill="#041524" />
-                <circle cx="176" cy="276" r="2.2" fill="#06B6D4" />
-                <polygon points="134,305 163,304 176,315 95,407 115,393 64,434 86,374 90,396" fill="url(#beakShaftLight)" />
-                <line x1="144" y1="316" x2="136" y2="327" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" />
-                <g class="orix-mini-wing-near">
-                  <polygon points="334,124 438,36 426,70 454,52 435,90 450,81 426,120 441,111 416,147 422,146 398,172 408,174 385,194 395,196 374,212 386,214 366,227 376,229 355,240 367,238 348,250 332,260 284,262 258,254 295,158" fill="url(#wingFeatherNear)" />
-                  <polyline points="438,36 426,70 454,52 435,90 450,81 426,120 441,111 416,147 422,146 398,172 408,174 385,194 395,196 374,212 386,214 366,227 376,229 355,240 367,238 348,252 332,260" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanSoftGlow)" />
-                  <polygon points="282,220 300,175 325,175 316,232 284,262 258,254" fill="url(#polyAzureBright)" />
-                  <polygon points="302,188 314,184 314,190 302,194" fill="#F97316" />
-                  <polygon points="298,225 308,231 306,235 296,229" fill="#F97316" />
-                  <circle cx="275" cy="258" r="13" fill="#041524" stroke="#06B6D4" stroke-width="2.5" />
-                </g>
-              </g>
-            </svg>
-            <span class="block text-[9px] font-mono font-bold text-[#06B6D4] group-hover/orix:text-[#F97316] tracking-wider uppercase -mt-1">
-              ORIX // STRIKE
-            </span>
-          </button>
-
-          <!-- Center-Aligned Hero Identity & Typewriter Role Indicator -->
-          <div class="absolute inset-x-0 bottom-7 flex flex-col items-center text-center space-y-2 px-5 z-10">
-            <div class="flex items-center gap-2">
+          <!-- Right: Identity, Motto, CTAs & Socials -->
+          <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+            <div class="inline-flex items-center gap-2">
               <span class="h-[1px] w-6 bg-[#06B6D4]"></span>
               <span class="text-xs font-mono font-semibold text-[#06B6D4] tracking-[0.2em] uppercase">
-                MAP THE SKY • STRIKE THE TARGET
+                MAP THE SKY &bull; STRIKE THE TARGET
               </span>
-              <span class="h-[1px] w-6 bg-[#06B6D4]"></span>
             </div>
 
-            <!-- Nama Utama Anda -->
-            <h1 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-tight glow-ember leading-none">
+            <h2 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-tight glow-ember leading-[1.04]">
               Lutfi Alhamsyah <span class="text-[#F8FAFC]">(Opik)</span>
-            </h1>
+            </h2>
 
-            <!-- Signature Feature #1: Typewriter Role Indicator with Blinking Block Cursor -->
-            <div class="mt-2 px-4 py-1.5 rounded-full bg-[#041524]/85 border border-[#0284C7]/45 backdrop-blur-md text-xs sm:text-sm font-mono font-semibold text-[#F8FAFC] tracking-wide flex items-center justify-center min-h-[2.25rem]">
-              <span class="text-[#06B6D4] mr-1.5">&gt;</span>
-              <span id="role-text">Tactical Builder</span>
-              <span class="cursor-block" aria-hidden="true"></span>
+            <!-- Deskripsi Pembuka / Hero Copywriting Resmi -->
+            <div class="space-y-3 max-w-xl">
+              <p class="text-base sm:text-lg font-normal text-[#CBD5E1] leading-relaxed">
+                <strong class="text-[#F8FAFC]">Tactical Builder &amp; Product-Minded Technologist.</strong> Membaca peta besar sistem, menyatukan ide, dan mengeksekusi solusi digital berbasis AI, Cloud, dan UI/UX dengan presisi tinggi.
+              </p>
+              <p class="text-xs sm:text-sm font-mono text-[#06B6D4]">
+                Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati
+              </p>
+              <!-- Motto Karakter -->
+              <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-2xl bg-[#0A253D]/80 border border-[#0284C7]/45">
+                <span class="text-xs sm:text-sm italic text-[#F97316] font-semibold">
+                  &ldquo;Map the sky, strike the target.&rdquo; &mdash; Hiduplah seperti Larry: berani ambil risiko, disiplin, dan langsung mengeksekusi ide sampai tuntas.
+                </span>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons (Aerodynamic & Pill Hybrid Buttons) -->
+            <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 w-full sm:w-auto">
+              <!-- Ganti URL href="..." dengan link Google Drive / Docs / Spreadsheet CV terbaru Anda -->
+              <a
+                href="https://docs.google.com/spreadsheets/d/1Y7-nloCJdQ2WYKAXq8MzdaIcW9PyJip8wQmmLZ3qZ-s/edit?gid=822920325#gid=822920325"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-kingfisher-primary w-full sm:w-auto py-3.5 px-8 flex items-center justify-center gap-3 text-sm sm:text-base font-bold tracking-wide group"
+              >
+                <i class="ph-bold ph-file-text text-xl text-[#F8FAFC]"></i>
+                <span>Akses Curriculum Vitae</span>
+                <i class="ph-bold ph-arrow-up-right text-lg text-[#06B6D4] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+              </a>
+
+              <a
+                href="#dokumentasi"
+                class="btn-ghost-pill w-full sm:w-auto py-3.5 px-7 flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold"
+              >
+                <i class="ph-bold ph-projector-screen-chart text-lg text-[#06B6D4]"></i>
+                <span>Eksplorasi Proyek &amp; Arsip</span>
+              </a>
+            </div>
+
+            <!-- Social Links (Oval / Pill Ghost Buttons) -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full pt-1">
+              <a href="https://instagram.com/kropik.l" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
+                <i class="ph-bold ph-instagram-logo text-[#F97316] text-base"></i>
+                <span>@kropik.l</span>
+              </a>
+              <a href="https://linkedin.com/in/lutfi-alhamsyah" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
+                <i class="ph-bold ph-linkedin-logo text-[#06B6D4] text-base"></i>
+                <span>Lutfi Alhamsyah</span>
+              </a>
+              <a href="https://github.com/opikpixel" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
+                <i class="ph-bold ph-github-logo text-[#0284C7] text-base"></i>
+                <span>opikpixel</span>
+              </a>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- =======================================================================
-           [EDITABLE KRUSIAL]: MOTTO, DESKRIPSI SINGKAT, TAUTAN CV & SOSIAL MEDIA
-           - Deskripsi diri: ubah teks di dalam tag <p>
-           - Motto: ubah teks di dalam span kutipan
-           - Tautan CV: ubah atribut href="..." pada tombol "Akses Curriculum Vitae"
-           - Media sosial: ubah tautan Instagram, LinkedIn, dan GitHub di bawah
-           ======================================================================= -->
-      <div class="w-full max-w-2xl flex flex-col items-center text-center space-y-6 pt-2">
-        <div class="space-y-3">
-          <!-- Deskripsi Pembuka / Hero Copywriting Resmi -->
-          <p class="text-base sm:text-lg font-normal text-[#CBD5E1] leading-relaxed">
-            <strong class="text-[#F8FAFC]">Lutfi Alhamsyah (Opik) — Tactical Builder &amp; Product-Minded Technologist.</strong> Membaca peta besar sistem, menyatukan ide, dan mengeksekusi solusi digital berbasis AI, Cloud, dan UI/UX dengan presisi tinggi.
-          </p>
-          <p class="text-xs sm:text-sm font-mono text-[#06B6D4]">
-            Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung &amp; Co-Lead GemiDjati
-          </p>
-          <!-- Motto Karakter -->
-          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#0A253D]/80 border border-[#0284C7]/45">
-            <span class="text-xs sm:text-sm italic text-[#F97316] font-semibold">
-              "Map the sky, strike the target." — Hiduplah seperti Larry: berani ambil risiko, disiplin, dan langsung mengeksekusi ide sampai tuntas.
-            </span>
-          </div>
-        </div>
-
-        <!-- Primary Action Buttons (Aerodynamic & Pill Hybrid Buttons) -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-          <!-- Ganti URL href="..." dengan link Google Drive / Docs / Spreadsheet CV terbaru Anda -->
-          <a
-            href="https://docs.google.com/spreadsheets/d/1Y7-nloCJdQ2WYKAXq8MzdaIcW9PyJip8wQmmLZ3qZ-s/edit?gid=822920325#gid=822920325"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-kingfisher-primary w-full sm:w-auto py-3.5 px-8 flex items-center justify-center gap-3 text-sm sm:text-base font-bold tracking-wide group"
-          >
-            <i class="ph-bold ph-file-text text-xl text-[#F8FAFC]"></i>
-            <span>Akses Curriculum Vitae</span>
-            <i class="ph-bold ph-arrow-up-right text-lg text-[#06B6D4] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
-          </a>
-
-          <a
-            href="#dokumentasi"
-            class="btn-ghost-pill w-full sm:w-auto py-3.5 px-7 flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold"
-          >
-            <i class="ph-bold ph-projector-screen-chart text-lg text-[#06B6D4]"></i>
-            <span>Eksplorasi Proyek &amp; Arsip</span>
-          </a>
-        </div>
-
-        <!-- Social Links (Oval / Pill Ghost Buttons) -->
-        <div class="flex flex-wrap items-center justify-center gap-3 w-full pt-1">
-          <a href="https://instagram.com/kropik.l" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
-            <i class="ph-bold ph-instagram-logo text-[#F97316] text-base"></i>
-            <span>@kropik.l</span>
-          </a>
-          <a href="https://linkedin.com/in/lutfi-alhamsyah" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
-            <i class="ph-bold ph-linkedin-logo text-[#06B6D4] text-base"></i>
-            <span>Lutfi Alhamsyah</span>
-          </a>
-          <a href="https://github.com/opikpixel" target="_blank" rel="noopener noreferrer" class="btn-ghost-pill flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-semibold">
-            <i class="ph-bold ph-github-logo text-[#0284C7] text-base"></i>
-            <span>opikpixel</span>
-          </a>
         </div>
       </div>
 
@@ -2375,287 +2476,819 @@
     };
 
     // =========================================================================
-    // 1. THREE.JS INTERACTIVE 3D MECHA SHARDS & 45° CAMERA CHOREOGRAPHY
+    // 1. INTERACTIVE TACTICAL KINGFISHER KOI POND (CANVAS 2D ENGINE)
     // =========================================================================
-    (function initBackgroundWebGL() {
+    (function initKingfisherPond() {
       const canvas = document.getElementById("webgl-bg");
-      if (!canvas || typeof THREE === "undefined") return;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 100);
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildCornerBotanicals();
+      }
 
-      // Tactical Kingfisher Lighting Rig
-      const ambientLight = new THREE.AmbientLight(0x0A253D, 1.35);
-      scene.add(ambientLight);
-
-      const cyanKeyLight = new THREE.DirectionalLight(0x06B6D4, 2.2);
-      cyanKeyLight.position.set(6, 8, 7);
-      scene.add(cyanKeyLight);
-
-      const azureRimLight = new THREE.DirectionalLight(0x0284C7, 1.8);
-      azureRimLight.position.set(-7, -4, 4);
-      scene.add(azureRimLight);
-
-      // Mouse-following Ember Point Light (#F97316)
-      const emberPointLight = new THREE.PointLight(0xF97316, 2.8, 16);
-      emberPointLight.position.set(0, 0, 3.5);
-      scene.add(emberPointLight);
-
-      // Floating Low-Poly Mecha Crystal Shards (Kingfisher Palette)
-      const shardGroup = new THREE.Group();
-      scene.add(shardGroup);
-
-      const shardGeometries = [
-        new THREE.OctahedronGeometry(0.42, 0),
-        new THREE.TetrahedronGeometry(0.46, 0),
-        new THREE.IcosahedronGeometry(0.36, 0)
+      // ---- Color Palettes (Tactical Kingfisher Koi) ----
+      const KOI_PALETTES = [
+        // 0: Ember Kohaku (Pearl + Kingfisher Ember)
+        {
+          body: "#F8FAFC",
+          fin: "rgba(248, 250, 252, 0.56)",
+          finEdge: "rgba(249, 115, 22, 0.42)",
+          spots: [
+            { idx: 1, r: 1.02, c: "#F97316" },
+            { idx: 3, r: 0.96, c: "#EA580C" },
+            { idx: 5, r: 0.85, c: "#F97316" }
+          ]
+        },
+        // 1: Kinetic Cyan (Aqua Pearl + Cyan/Azure)
+        {
+          body: "#E0F2FE",
+          fin: "rgba(186, 230, 253, 0.5)",
+          finEdge: "rgba(6, 182, 212, 0.5)",
+          spots: [
+            { idx: 1, r: 0.95, c: "#06B6D4" },
+            { idx: 3, r: 1.0, c: "#0284C7" },
+            { idx: 6, r: 0.72, c: "#06B6D4" }
+          ]
+        },
+        // 2: Golden Lantern (Warm Gold + Ember)
+        {
+          body: "#FEF3C7",
+          fin: "rgba(254, 243, 199, 0.48)",
+          finEdge: "rgba(245, 158, 11, 0.52)",
+          spots: [
+            { idx: 1, r: 1.05, c: "#F59E0B" },
+            { idx: 4, r: 0.95, c: "#F97316" }
+          ]
+        },
+        // 3: Tancho Pearl (Crisp White + Single Ember Crown)
+        {
+          body: "#F1F5F9",
+          fin: "rgba(241, 245, 249, 0.55)",
+          finEdge: "rgba(6, 182, 212, 0.35)",
+          spots: [
+            { idx: 0, r: 0.68, c: "#F97316" }
+          ]
+        },
+        // 4: Azure Koi (Sky Tint + Deep Azure/Cyan)
+        {
+          body: "#CFFAFE",
+          fin: "rgba(165, 243, 252, 0.46)",
+          finEdge: "rgba(2, 132, 199, 0.5)",
+          spots: [
+            { idx: 2, r: 1.02, c: "#0369A1" },
+            { idx: 4, r: 0.88, c: "#06B6D4" },
+            { idx: 6, r: 0.65, c: "#F97316" }
+          ]
+        }
       ];
 
-      const shardMaterials = [
-        new THREE.MeshPhongMaterial({
-          color: 0x0A253D,
-          emissive: 0x0284C7,
-          emissiveIntensity: 0.28,
-          specular: 0x06B6D4,
-          shininess: 110,
-          flatShading: true,
-          transparent: true,
-          opacity: 0.78
-        }),
-        new THREE.MeshPhongMaterial({
-          color: 0x0284C7,
-          emissive: 0x06B6D4,
-          emissiveIntensity: 0.22,
-          specular: 0xF8FAFC,
-          shininess: 140,
-          flatShading: true,
-          transparent: true,
-          opacity: 0.68
-        }),
-        new THREE.MeshPhongMaterial({
-          color: 0x0A253D,
-          emissive: 0xF97316,
-          emissiveIntensity: 0.2,
-          specular: 0xF97316,
-          shininess: 95,
-          flatShading: true,
-          transparent: true,
-          opacity: 0.72
-        })
-      ];
+      // ---- State Arrays ----
+      const ripples = [];
+      const lures = [];
+      const splashes = [];
+      const motes = [];
+      const caustics = [];
+      const lilyPads = [];
+      const blossoms = [];
+      const koiList = [];
 
-      const wireMatCyan = new THREE.MeshBasicMaterial({
-        color: 0x06B6D4,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.34
-      });
-      const wireMatEmber = new THREE.MeshBasicMaterial({
-        color: 0xF97316,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.42
-      });
-
-      const shards = [];
-      const shardCount = window.innerWidth < 768 ? 10 : 18;
-
-      for (let i = 0; i < shardCount; i++) {
-        const geo = shardGeometries[i % shardGeometries.length];
-        const mat = shardMaterials[i % shardMaterials.length].clone();
-        const mesh = new THREE.Mesh(geo, mat);
-
-        // Add sleek wireframe edge cage
-        const wire = new THREE.Mesh(geo, i % 4 === 0 ? wireMatEmber : wireMatCyan);
-        wire.scale.setScalar(1.06);
-        mesh.add(wire);
-
-        // Spread shards around viewport perimeter so center content stays crystal-clear
-        const angle = (i / shardCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
-        const radiusX = 3.2 + Math.random() * 4.8;
-        const radiusY = 2.0 + Math.random() * 4.5;
-        const baseX = Math.cos(angle) * radiusX;
-        const baseY = Math.sin(angle) * radiusY;
-        const baseZ = -1.5 - Math.random() * 6.5;
-
-        const scale = 0.55 + Math.random() * 0.95;
-        mesh.scale.set(scale, scale * (1.1 + Math.random() * 0.5), scale);
-        mesh.position.set(baseX, baseY, baseZ);
-        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-
-        shardGroup.add(mesh);
-        shards.push({
-          mesh,
-          basePos: new THREE.Vector3(baseX, baseY, baseZ),
-          vel: new THREE.Vector3(0, 0, 0),
-          rotSpeed: new THREE.Vector3(
-            (Math.random() - 0.5) * 0.009,
-            (Math.random() - 0.5) * 0.011,
-            (Math.random() - 0.5) * 0.007
-          ),
-          floatPhase: Math.random() * Math.PI * 2,
-          baseEmissiveIntensity: mat.emissiveIntensity
+      // Seed ambient underwater motes
+      for (let i = 0; i < 42; i++) {
+        motes.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.8 + Math.random() * 1.9,
+          vx: (Math.random() - 0.5) * 0.00018,
+          vy: (Math.random() - 0.5) * 0.00015,
+          a: 0.12 + Math.random() * 0.28,
+          phase: Math.random() * Math.PI * 2,
+          color: i % 5 === 0 ? "#F97316" : (i % 2 === 0 ? "#67E8F9" : "#E0F2FE")
         });
       }
 
-      // 45-Degree Slipstream Particle Field
-      const particleCount = 160;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-      const palette = [
-        new THREE.Color(0x06B6D4),
-        new THREE.Color(0x0284C7),
-        new THREE.Color(0xF97316),
-        new THREE.Color(0xF8FAFC)
-      ];
-
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 26;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 24;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 18 - 2;
-        const c = palette[i % palette.length];
-        colors[i * 3] = c.r;
-        colors[i * 3 + 1] = c.g;
-        colors[i * 3 + 2] = c.b;
+      // Seed drifting caustic shimmer orbs
+      for (let i = 0; i < 14; i++) {
+        caustics.push({
+          x: Math.random(),
+          y: Math.random(),
+          rx: 0.11 + Math.random() * 0.14,
+          ry: 0.08 + Math.random() * 0.12,
+          speedX: (Math.random() - 0.5) * 0.00009,
+          speedY: (Math.random() - 0.5) * 0.00008,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI,
+          tone: i % 3 === 0 ? "56, 189, 248" : (i % 3 === 1 ? "6, 182, 212" : "186, 230, 253")
+        });
       }
 
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      // Build organic lily pads & blossoms tucked softly in viewport corners
+      function buildCornerBotanicals() {
+        lilyPads.length = 0;
+        blossoms.length = 0;
+        const unit = Math.min(W, H);
+        const s = Math.max(0.6, Math.min(1.18, unit / 860));
 
-      const particleMat = new THREE.PointsMaterial({
-        size: 0.055,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65
-      });
-      const particles = new THREE.Points(geometry, particleMat);
-      scene.add(particles);
+        const padDefs = [
+          // Top-left cluster
+          { x: 0.03 * W, y: 0.08 * H, r: 58 * s, notch: 0.5, rot: 0.35, hue: "12, 74, 86", phase: 0.2 },
+          { x: 0.11 * W, y: 0.03 * H, r: 44 * s, notch: 0.45, rot: 1.5, hue: "15, 92, 96", phase: 1.1 },
+          { x: 0.02 * W, y: 0.21 * H, r: 34 * s, notch: 0.48, rot: -0.7, hue: "10, 62, 78", phase: 2.3 },
+          // Top-right cluster
+          { x: 0.96 * W, y: 0.09 * H, r: 62 * s, notch: 0.52, rot: 2.6, hue: "12, 76, 88", phase: 0.9 },
+          { x: 0.88 * W, y: 0.04 * H, r: 40 * s, notch: 0.45, rot: 3.4, hue: "18, 96, 98", phase: 1.9 },
+          // Bottom-left cluster
+          { x: 0.06 * W, y: 0.92 * H, r: 68 * s, notch: 0.52, rot: -0.5, hue: "11, 70, 82", phase: 1.4 },
+          { x: 0.15 * W, y: 0.97 * H, r: 48 * s, notch: 0.46, rot: 0.9, hue: "16, 88, 92", phase: 2.8 },
+          { x: 0.01 * W, y: 0.79 * H, r: 40 * s, notch: 0.44, rot: -1.6, hue: "10, 60, 74", phase: 0.5 },
+          // Bottom-right cluster
+          { x: 0.94 * W, y: 0.90 * H, r: 72 * s, notch: 0.5, rot: 2.2, hue: "11, 68, 84", phase: 2.0 },
+          { x: 0.85 * W, y: 0.96 * H, r: 46 * s, notch: 0.46, rot: 3.9, hue: "17, 90, 96", phase: 0.4 },
+          { x: 0.98 * W, y: 0.76 * H, r: 38 * s, notch: 0.48, rot: 1.2, hue: "12, 74, 86", phase: 1.7 }
+        ];
 
-      camera.position.set(0, 0, 7.2);
+        padDefs.forEach((d) => lilyPads.push(d));
 
-      // Pointer tracking in normalized device & world space
-      let normMouseX = 0;
-      let normMouseY = 0;
-      const mouseWorld = new THREE.Vector3(0, 0, 0);
+        const blossomDefs = [
+          // Hydrangea/lotus accents in Kingfisher twilight tones (indigo, cyan, soft ember core)
+          { x: 0.06 * W, y: 0.06 * H, r: 24 * s, petals: 7, c1: "#818CF8", c2: "#38BDF8", core: "#F97316", phase: 0.3 },
+          { x: 0.12 * W, y: 0.11 * H, r: 16 * s, petals: 6, c1: "#A78BFA", c2: "#67E8F9", core: "#FDE68A", phase: 1.4 },
+          { x: 0.93 * W, y: 0.07 * H, r: 22 * s, petals: 7, c1: "#60A5FA", c2: "#A78BFA", core: "#F97316", phase: 2.1 },
+          { x: 0.89 * W, y: 0.12 * H, r: 14 * s, petals: 6, c1: "#38BDF8", c2: "#C4B5FD", core: "#FEF08A", phase: 0.8 },
+          { x: 0.04 * W, y: 0.86 * H, r: 20 * s, petals: 7, c1: "#818CF8", c2: "#22D3EE", core: "#F97316", phase: 1.8 },
+          { x: 0.12 * W, y: 0.91 * H, r: 15 * s, petals: 6, c1: "#C4B5FD", c2: "#38BDF8", core: "#FDE68A", phase: 2.6 },
+          { x: 0.95 * W, y: 0.84 * H, r: 22 * s, petals: 7, c1: "#A78BFA", c2: "#06B6D4", core: "#F97316", phase: 0.6 },
+          { x: 0.88 * W, y: 0.91 * H, r: 17 * s, petals: 6, c1: "#67E8F9", c2: "#818CF8", core: "#FDE68A", phase: 2.3 }
+        ];
+
+        blossomDefs.forEach((b) => blossoms.push(b));
+      }
+
+      // Build articulated Koi Fish
+      const SEG_COUNT = 10;
+      const WIDTH_PROFILE = [0.68, 1.0, 0.96, 0.82, 0.66, 0.5, 0.36, 0.25, 0.16, 0.09];
+
+      function createKoi(i) {
+        const isMobile = W < 768;
+        const size = (isMobile ? 10.5 : 13.5) + Math.random() * (isMobile ? 5.5 : 7.5);
+        const angle = Math.random() * Math.PI * 2;
+        const startX = W * (0.12 + Math.random() * 0.76);
+        const startY = H * (0.12 + Math.random() * 0.76);
+        const segLen = size * 0.52;
+        const segs = [];
+        for (let k = 0; k < SEG_COUNT; k++) {
+          segs.push({
+            x: startX - Math.cos(angle) * segLen * k,
+            y: startY - Math.sin(angle) * segLen * k
+          });
+        }
+        return {
+          segs,
+          segLen,
+          size,
+          angle,
+          speed: 0.72 + Math.random() * 0.58,
+          baseSpeed: 0.72 + Math.random() * 0.58,
+          turnRate: 0,
+          wigglePhase: Math.random() * Math.PI * 2,
+          wiggleFreq: 0.08 + Math.random() * 0.035,
+          palette: KOI_PALETTES[i % KOI_PALETTES.length],
+          depth: 0.72 + Math.random() * 0.35, // subtle parallax/depth tint
+          panicTimer: 0
+        };
+      }
+
+      resize();
+      const koiCount = W < 768 ? 8 : 13;
+      for (let i = 0; i < koiCount; i++) {
+        koiList.push(createKoi(i));
+      }
+
+      // ---- Pointer & Ripple Interaction ----
+      let mouseX = W * 0.5;
+      let mouseY = H * 0.5;
+      let lastRippleX = -999;
+      let lastRippleY = -999;
+      let lastRippleTime = 0;
+      let hasClickedPond = false;
+      const hintEl = document.getElementById("pond-interact-hint");
+
+      function spawnRipple(x, y, opts = {}) {
+        ripples.push({
+          x,
+          y,
+          r: opts.startR || 4,
+          maxR: opts.maxR || (75 + Math.random() * 35),
+          speed: opts.speed || 1.15,
+          alpha: opts.alpha || 0.55,
+          lineWidth: opts.lineWidth || 1.6,
+          color: opts.color || "103, 232, 249"
+        });
+        if (ripples.length > 52) ripples.shift();
+      }
+
+      function spawnSplash(x, y, count, emberBias) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 0.8 + Math.random() * 2.8;
+          splashes.push({
+            x,
+            y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 1,
+            r: 1.2 + Math.random() * 2.2,
+            color: emberBias && i % 2 === 0 ? "249, 115, 22" : "186, 230, 253"
+          });
+        }
+        if (splashes.length > 64) splashes.splice(0, splashes.length - 64);
+      }
+
+      function dropLureAt(x, y) {
+        lures.push({
+          x,
+          y,
+          r: 3.4,
+          life: 1,
+          phase: Math.random() * Math.PI * 2,
+          eaten: false
+        });
+        if (lures.length > 6) lures.shift();
+
+        // Staggered concentric water ripples + splash droplets
+        spawnRipple(x, y, { startR: 4, maxR: 130, speed: 2.0, alpha: 0.72, lineWidth: 2.0, color: "103, 232, 249" });
+        setTimeout(() => spawnRipple(x, y, { startR: 2, maxR: 96, speed: 1.55, alpha: 0.52, lineWidth: 1.4, color: "248, 250, 252" }), 120);
+        setTimeout(() => spawnRipple(x, y, { startR: 2, maxR: 68, speed: 1.2, alpha: 0.42, lineWidth: 1.2, color: "249, 115, 22" }), 250);
+        spawnSplash(x, y, 8, true);
+
+        if (typeof window.playTacticalSfx === "function") {
+          window.playTacticalSfx("plop");
+        }
+
+        if (!hasClickedPond && hintEl) {
+          hasClickedPond = true;
+          hintEl.classList.add("is-dismissed");
+        }
+      }
 
       window.addEventListener("mousemove", (e) => {
-        normMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-        normMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        const now = performance.now();
+        const dist = Math.hypot(mouseX - lastRippleX, mouseY - lastRippleY);
+        if (dist > 46 && now - lastRippleTime > 120 && !prefersReducedMotion) {
+          spawnRipple(mouseX, mouseY, {
+            startR: 3,
+            maxR: 52 + Math.random() * 20,
+            speed: 1.05,
+            alpha: 0.34,
+            lineWidth: 1.15,
+            color: "103, 232, 249"
+          });
+          lastRippleX = mouseX;
+          lastRippleY = mouseY;
+          lastRippleTime = now;
+        }
       }, { passive: true });
 
-      // Expose WebGL Shockwave Trigger for Orix "Strike 45°"
+      // Click anywhere on open pond water to create ripple + call koi
+      window.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const t = e.target;
+        if (t && t.closest && t.closest("a, button, input, textarea, select, [data-live-editable], #live-edit-hud, #tactical-menu-overlay, #story-modal")) {
+          return;
+        }
+        dropLureAt(e.clientX, e.clientY);
+      }, { passive: true });
+
+      // Expose Kingfisher 45° Strike Shockwave (called by Orix!)
       window.triggerWebGLStrike = function () {
         window.__orixMotion.strikeEnergy = 1.0;
-        shards.forEach((s) => {
-          const dir = s.mesh.position.clone().normalize();
-          s.vel.addScaledVector(dir, 0.24);
-          s.vel.x -= 0.08;
-          s.vel.y -= 0.08;
+        const cx = W * 0.5;
+        const cy = H * 0.48;
+        spawnRipple(cx, cy, { startR: 12, maxR: Math.max(W, H) * 0.65, speed: 7.5, alpha: 0.82, lineWidth: 3.0, color: "6, 182, 212" });
+        setTimeout(() => {
+          spawnRipple(cx, cy, { startR: 8, maxR: Math.max(W, H) * 0.48, speed: 5.8, alpha: 0.72, lineWidth: 2.2, color: "249, 115, 22" });
+        }, 90);
+        spawnSplash(cx, cy, 18, true);
+
+        // Scatter koi radially in a startled burst
+        koiList.forEach((k) => {
+          const head = k.segs[0];
+          k.angle = Math.atan2(head.y - cy, head.x - cx) + (Math.random() - 0.5) * 0.35;
+          k.speed = k.baseSpeed * 3.4;
+          k.panicTimer = 95;
         });
       };
 
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const clock = new THREE.Clock();
+      // ---- Drawing Helpers ----
+      function drawLilyPad(pad, t, cornerAlpha) {
+        const bobX = Math.sin(t * 0.0005 + pad.phase) * 4;
+        const bobY = Math.cos(t * 0.0006 + pad.phase) * 3;
+        const rot = pad.rot + Math.sin(t * 0.00035 + pad.phase) * 0.04;
+        const x = pad.x + bobX;
+        const y = pad.y + bobY;
 
-      function animateBg() {
-        requestAnimationFrame(animateBg);
-        const t = clock.getElapsedTime();
-        const motion = window.__orixMotion;
-        const scrollVel = Math.max(-40, Math.min(40, motion.velocity || 0));
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = cornerAlpha;
 
-        // Decay strike energy
-        if (motion.strikeEnergy > 0.001) {
-          motion.strikeEnergy *= 0.93;
-        } else {
-          motion.strikeEnergy = 0;
+        // Soft underwater shadow
+        ctx.beginPath();
+        ctx.arc(8, 12, pad.r * 1.02, pad.notch, Math.PI * 2 - pad.notch);
+        ctx.lineTo(8, 12);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(2, 10, 20, 0.48)";
+        ctx.fill();
+
+        // Main pad surface
+        const grad = ctx.createRadialGradient(-pad.r * 0.25, -pad.r * 0.25, pad.r * 0.1, 0, 0, pad.r);
+        grad.addColorStop(0, `rgba(${pad.hue}, 0.92)`);
+        grad.addColorStop(0.75, "rgba(7, 44, 58, 0.88)");
+        grad.addColorStop(1, "rgba(4, 28, 42, 0.85)");
+
+        ctx.beginPath();
+        ctx.arc(0, 0, pad.r, pad.notch, Math.PI * 2 - pad.notch);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Delicate glowing rim
+        ctx.strokeStyle = "rgba(103, 232, 249, 0.22)";
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // Subtle veins radiating from center
+        ctx.strokeStyle = "rgba(165, 243, 252, 0.11)";
+        ctx.lineWidth = 1;
+        for (let v = 0; v < 7; v++) {
+          const va = pad.notch + 0.35 + (v / 6) * (Math.PI * 2 - pad.notch * 2 - 0.7);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(va) * pad.r * 0.84, Math.sin(va) * pad.r * 0.84);
+          ctx.stroke();
         }
-
-        // Smooth mouse world target
-        const targetLightX = normMouseX * 5.8;
-        const targetLightY = normMouseY * 3.8;
-        mouseWorld.x += (targetLightX - mouseWorld.x) * 0.1;
-        mouseWorld.y += (targetLightY - mouseWorld.y) * 0.1;
-        emberPointLight.position.set(mouseWorld.x, mouseWorld.y, 3.2);
-        emberPointLight.intensity = 2.6 + motion.strikeEnergy * 4.5 + Math.min(2, Math.abs(scrollVel) * 0.06);
-
-        if (!prefersReducedMotion) {
-          // 45° slipstream drift for particles
-          const posAttr = geometry.attributes.position;
-          const speedBoost = 0.008 + Math.abs(scrollVel) * 0.0012 + motion.strikeEnergy * 0.05;
-          for (let i = 0; i < particleCount; i++) {
-            let px = posAttr.getX(i) - speedBoost;
-            let py = posAttr.getY(i) - speedBoost * 0.7;
-            if (px < -13) px = 13;
-            if (py < -12) py = 12;
-            posAttr.setXY(i, px, py);
-          }
-          posAttr.needsUpdate = true;
-
-          // Spring-physics interaction on 3D Mecha Shards
-          shards.forEach((s) => {
-            const floatX = Math.sin(t * 0.55 + s.floatPhase) * 0.22;
-            const floatY = Math.cos(t * 0.65 + s.floatPhase) * 0.25;
-
-            // Cursor repulsion force-field
-            const dx = s.mesh.position.x - mouseWorld.x;
-            const dy = s.mesh.position.y - mouseWorld.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < 9.0 && distSq > 0.01) {
-              const dist = Math.sqrt(distSq);
-              const force = (3.0 - dist) * 0.0085;
-              s.vel.x += (dx / dist) * force;
-              s.vel.y += (dy / dist) * force;
-              s.mesh.material.emissiveIntensity = Math.min(1.1, s.baseEmissiveIntensity + (3.0 - dist) * 0.25);
-            } else {
-              s.mesh.material.emissiveIntensity += (s.baseEmissiveIntensity + motion.strikeEnergy * 0.7 - s.mesh.material.emissiveIntensity) * 0.08;
-            }
-
-            // Spring back to home + float offset
-            const targetX = s.basePos.x + floatX;
-            const targetY = s.basePos.y + floatY - motion.scrollProgress * 2.2;
-            const targetZ = s.basePos.z;
-
-            s.vel.x += (targetX - s.mesh.position.x) * 0.032;
-            s.vel.y += (targetY - s.mesh.position.y) * 0.032;
-            s.vel.z += (targetZ - s.mesh.position.z) * 0.032;
-
-            // Damping
-            s.vel.multiplyScalar(0.88);
-            s.mesh.position.add(s.vel);
-
-            // Spin accelerated by scroll velocity & strike energy
-            const spinMult = 1 + Math.abs(scrollVel) * 0.08 + motion.strikeEnergy * 5;
-            s.mesh.rotation.x += s.rotSpeed.x * spinMult;
-            s.mesh.rotation.y += s.rotSpeed.y * spinMult;
-            s.mesh.rotation.z += s.rotSpeed.z * spinMult;
-          });
-        }
-
-        // 45° Dive Camera Choreography driven by Scroll Progress & Pointer
-        const camTargetX = normMouseX * 0.65 - motion.scrollProgress * 0.9;
-        const camTargetY = normMouseY * 0.45 - motion.scrollProgress * 0.7;
-        const camTargetZ = 7.2 - Math.sin(motion.scrollProgress * Math.PI) * 0.9;
-
-        camera.position.x += (camTargetX - camera.position.x) * 0.05;
-        camera.position.y += (camTargetY - camera.position.y) * 0.05;
-        camera.position.z += (camTargetZ - camera.position.z) * 0.05;
-        camera.rotation.z += ((-scrollVel * 0.0012) - camera.rotation.z) * 0.08;
-        camera.lookAt(0, -motion.scrollProgress * 0.6, -2);
-
-        renderer.render(scene, camera);
+        ctx.restore();
       }
-      animateBg();
 
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+      function drawBlossom(b, t, cornerAlpha) {
+        const bx = b.x + Math.sin(t * 0.00055 + b.phase) * 3.5;
+        const by = b.y + Math.cos(t * 0.00048 + b.phase) * 3;
+        const rot = b.phase + Math.sin(t * 0.0004 + b.phase) * 0.08;
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(rot);
+        ctx.globalAlpha = cornerAlpha * 0.9;
+
+        // Water shadow
+        ctx.beginPath();
+        ctx.arc(5, 8, b.r * 0.95, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(2, 10, 20, 0.38)";
+        ctx.fill();
+
+        // Layered petals
+        for (let i = 0; i < b.petals; i++) {
+          const pa = (i / b.petals) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(pa);
+          const pg = ctx.createLinearGradient(0, 0, b.r, 0);
+          pg.addColorStop(0, b.c2);
+          pg.addColorStop(1, b.c1);
+          ctx.beginPath();
+          ctx.ellipse(b.r * 0.48, 0, b.r * 0.56, b.r * 0.28, 0, 0, Math.PI * 2);
+          ctx.fillStyle = pg;
+          ctx.globalAlpha = cornerAlpha * 0.78;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Inner stamen glow
+        ctx.globalAlpha = cornerAlpha * 0.95;
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = b.core;
+        ctx.shadowColor = b.core;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawKoi(k, t, depthAlpha) {
+        const segs = k.segs;
+        const p = k.palette;
+
+        // Build left/right contour points from spine normals
+        const leftPts = [];
+        const rightPts = [];
+        for (let i = 0; i < SEG_COUNT; i++) {
+          const cur = segs[i];
+          const prev = segs[Math.max(0, i - 1)];
+          const next = segs[Math.min(SEG_COUNT - 1, i + 1)];
+          const dx = prev.x - next.x;
+          const dy = prev.y - next.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const hw = k.size * 0.42 * WIDTH_PROFILE[i];
+          leftPts.push({ x: cur.x + nx * hw, y: cur.y + ny * hw });
+          rightPts.push({ x: cur.x - nx * hw, y: cur.y - ny * hw });
+        }
+
+        const head = segs[0];
+        const neck = segs[1];
+        const headAng = Math.atan2(head.y - neck.y, head.x - neck.x);
+
+        // Tail direction
+        const tailBase = segs[SEG_COUNT - 2];
+        const tailTip = segs[SEG_COUNT - 1];
+        const tailAng = Math.atan2(tailTip.y - tailBase.y, tailTip.x - tailBase.x);
+        const tailWag = Math.sin(k.wigglePhase * 1.1) * 0.22;
+
+        // 1. Soft underwater riverbed shadow
+        ctx.save();
+        ctx.translate(12 + (1 - k.depth) * 10, 16 + (1 - k.depth) * 12);
+        ctx.globalAlpha = 0.34 * depthAlpha;
+        ctx.fillStyle = "#010811";
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0].x, leftPts[0].y);
+        for (let i = 1; i < SEG_COUNT; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+        for (let i = SEG_COUNT - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = (0.76 + k.depth * 0.2) * depthAlpha;
+
+        // 2. Fluttering pectoral fins
+        const finAnchor = segs[2];
+        const finDir = Math.atan2(segs[1].y - segs[3].y, segs[1].x - segs[3].x);
+        const flutter = Math.sin(k.wigglePhase * 0.9) * 0.16;
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.translate(finAnchor.x, finAnchor.y);
+          ctx.rotate(finDir + side * (1.28 + flutter));
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(k.size * 0.62, -side * k.size * 0.26, k.size * 0.96, side * k.size * 0.08);
+          ctx.quadraticCurveTo(k.size * 0.45, side * k.size * 0.36, 0, 0);
+          ctx.fillStyle = p.fin;
+          ctx.fill();
+          ctx.strokeStyle = p.finEdge;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 3. Flowing translucent caudal (tail) fin
+        ctx.save();
+        ctx.translate(tailTip.x, tailTip.y);
+        ctx.rotate(tailAng + Math.PI + tailWag);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(k.size * 0.55, -k.size * 0.45, k.size * 1.1, -k.size * 0.34);
+        ctx.quadraticCurveTo(k.size * 0.72, 0, k.size * 1.1, k.size * 0.34);
+        ctx.quadraticCurveTo(k.size * 0.55, k.size * 0.45, 0, 0);
+        ctx.fillStyle = p.fin;
+        ctx.fill();
+        ctx.strokeStyle = p.finEdge;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Smooth Koi Body Polygon
+        ctx.beginPath();
+        // Rounded snout
+        const snoutX = head.x + Math.cos(headAng) * (k.size * 0.32);
+        const snoutY = head.y + Math.sin(headAng) * (k.size * 0.32);
+        ctx.moveTo(snoutX, snoutY);
+        for (let i = 0; i < SEG_COUNT; i++) {
+          ctx.lineTo(leftPts[i].x, leftPts[i].y);
+        }
+        ctx.lineTo(tailTip.x, tailTip.y);
+        for (let i = SEG_COUNT - 1; i >= 0; i--) {
+          ctx.lineTo(rightPts[i].x, rightPts[i].y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = p.body;
+        ctx.fill();
+
+        // Clip inside body for crisp kohaku/tancho spots & dorsal ridge
+        ctx.save();
+        ctx.clip();
+
+        p.spots.forEach((sp) => {
+          const sSeg = segs[sp.idx];
+          ctx.beginPath();
+          ctx.arc(sSeg.x, sSeg.y, k.size * 0.34 * sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = sp.c;
+          ctx.fill();
+        });
+
+        // Subtle sunlit dorsal spine sheen
+        ctx.beginPath();
+        ctx.moveTo(snoutX, snoutY);
+        for (let i = 0; i < SEG_COUNT - 1; i++) {
+          ctx.lineTo(segs[i].x, segs[i].y);
+        }
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        ctx.lineWidth = k.size * 0.14;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 5. Crisp tiny eyes near head
+        const perpX = -Math.sin(headAng);
+        const perpY = Math.cos(headAng);
+        const eyeSpread = k.size * 0.22;
+        [-1, 1].forEach((side) => {
+          ctx.beginPath();
+          ctx.arc(
+            head.x + perpX * eyeSpread * side,
+            head.y + perpY * eyeSpread * side,
+            Math.max(1.1, k.size * 0.085),
+            0,
+            Math.PI * 2
+          );
+          ctx.fillStyle = "#041524";
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      // ---- Update Koi Physics ----
+      function updateKoi(k) {
+        if (k.panicTimer > 0) {
+          k.panicTimer--;
+          k.speed += (k.baseSpeed - k.speed) * 0.045;
+        }
+
+        const head = k.segs[0];
+        let targetAngle = null;
+        let seeking = false;
+
+        // 1. Seek nearest uneaten water lure
+        let bestLure = null;
+        let bestDist = 340;
+        for (let i = 0; i < lures.length; i++) {
+          const l = lures[i];
+          if (l.eaten) continue;
+          const d = Math.hypot(l.x - head.x, l.y - head.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestLure = l;
+          }
+        }
+
+        if (bestLure && k.panicTimer <= 0) {
+          targetAngle = Math.atan2(bestLure.y - head.y, bestLure.x - head.x);
+          seeking = true;
+          k.speed += (k.baseSpeed * 1.85 - k.speed) * 0.06;
+          if (bestDist < k.size * 1.15) {
+            bestLure.eaten = true;
+            spawnRipple(bestLure.x, bestLure.y, { startR: 3, maxR: 48, speed: 1.5, alpha: 0.65, lineWidth: 1.5, color: "249, 115, 22" });
+            spawnSplash(bestLure.x, bestLure.y, 4, true);
+            k.speed = k.baseSpeed * 1.1;
+          }
+        } else {
+          // Return smoothly to cruise speed
+          k.speed += (k.baseSpeed - k.speed) * 0.03;
+
+          // Gentle soft boundary steering so koi stay inside the pond gracefully
+          const margin = 90;
+          let steerX = 0;
+          let steerY = 0;
+          if (head.x < margin) steerX = 1;
+          else if (head.x > W - margin) steerX = -1;
+          if (head.y < margin) steerY = 1;
+          else if (head.y > H - margin) steerY = -1;
+
+          if (steerX !== 0 || steerY !== 0) {
+            targetAngle = Math.atan2(steerY, steerX);
+          } else {
+            // Subtle organic wandering
+            k.turnRate += (Math.random() - 0.5) * 0.008;
+            k.turnRate = Math.max(-0.025, Math.min(0.025, k.turnRate));
+            k.angle += k.turnRate;
+          }
+        }
+
+        if (targetAngle !== null) {
+          let diff = targetAngle - k.angle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          k.angle += diff * (seeking ? 0.065 : 0.045);
+        }
+
+        k.wigglePhase += k.wiggleFreq * (0.85 + k.speed * 0.55);
+
+        // Move head with subtle sinusoidal sway
+        const sway = Math.sin(k.wigglePhase) * 0.075;
+        head.x += Math.cos(k.angle + sway) * k.speed;
+        head.y += Math.sin(k.angle + sway) * k.speed;
+
+        // Spine constraint solver for smooth S-curve following
+        for (let i = 1; i < SEG_COUNT; i++) {
+          const prev = k.segs[i - 1];
+          const cur = k.segs[i];
+          const dx = prev.x - cur.x;
+          const dy = prev.y - cur.y;
+          const ang = Math.atan2(dy, dx);
+          cur.x = prev.x - Math.cos(ang) * k.segLen;
+          cur.y = prev.y - Math.sin(ang) * k.segLen;
+        }
+      }
+
+      // ---- Main Render Loop ----
+      let lastTime = 0;
+      function render(now) {
+        if (!prefersReducedMotion) requestAnimationFrame(render);
+        const dt = Math.min(50, now - lastTime || 16);
+        lastTime = now;
+
+        const scrollY = (window.__orixMotion && window.__orixMotion.scrollY) || window.scrollY || 0;
+        const strikeEnergy = (window.__orixMotion && window.__orixMotion.strikeEnergy) || 0;
+        if (window.__orixMotion && window.__orixMotion.strikeEnergy > 0.001) {
+          window.__orixMotion.strikeEnergy *= 0.93;
+        }
+
+        // Smooth transition factor: 0 at pond hero, 1 once scrolled below hero
+        const scrollFade = Math.max(0, Math.min(1, scrollY / (H * 0.88)));
+        const koiAlpha = 1 - scrollFade * 0.58;
+        const cornerAlpha = 1 - scrollFade * 0.72;
+        const causticAlpha = 1 - scrollFade * 0.65;
+
+        // 1. Deep-River Teal -> Abyssal Navy Pond Gradient
+        ctx.clearRect(0, 0, W, H);
+        const bgGrad = ctx.createRadialGradient(
+          W * 0.5,
+          H * 0.44,
+          Math.min(W, H) * 0.04,
+          W * 0.5,
+          H * 0.5,
+          Math.max(W, H) * 0.78
+        );
+        const centerMix = 1 - scrollFade * 0.75;
+        bgGrad.addColorStop(0, `rgba(14, 78, 108, ${(0.95 * centerMix + 0.15).toFixed(3)})`);
+        bgGrad.addColorStop(0.45, `rgba(8, 44, 68, ${(0.96 * centerMix + 0.4).toFixed(3)})`);
+        bgGrad.addColorStop(1, "#041524");
+        ctx.fillStyle = "#041524";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Drifting Underwater Caustic Shimmer Orbs
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (let i = 0; i < caustics.length; i++) {
+          const c = caustics[i];
+          if (!prefersReducedMotion) {
+            c.x = (c.x + c.speedX * dt + 1) % 1;
+            c.y = (c.y + c.speedY * dt + 1) % 1;
+          }
+          const pulse = 0.06 + Math.sin(now * 0.0007 + c.phase) * 0.025 + strikeEnergy * 0.04;
+          const cx = c.x * W;
+          const cy = c.y * H;
+          const rad = Math.max(W * c.rx, H * c.ry);
+          const cg = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
+          cg.addColorStop(0, `rgba(${c.tone}, ${(pulse * causticAlpha).toFixed(3)})`);
+          cg.addColorStop(1, "rgba(4, 21, 36, 0)");
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle 45° Kingfisher Sunbeams slicing across water
+        if (causticAlpha > 0.08) {
+          ctx.save();
+          ctx.rotate(-Math.PI / 4);
+          for (let b = 0; b < 3; b++) {
+            const offset = Math.sin(now * 0.00025 + b * 2.1) * 90 + (b - 1) * W * 0.34;
+            const beamGrad = ctx.createLinearGradient(offset, -H, offset + 160, -H);
+            beamGrad.addColorStop(0, "rgba(103, 232, 249, 0)");
+            beamGrad.addColorStop(0.5, `rgba(103, 232, 249, ${(0.055 * causticAlpha).toFixed(3)})`);
+            beamGrad.addColorStop(1, "rgba(103, 232, 249, 0)");
+            ctx.fillStyle = beamGrad;
+            ctx.fillRect(offset, -H * 1.4, 160, H * 3.6);
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // 3. Underwater Drifting Motes
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          if (!prefersReducedMotion) {
+            m.x = (m.x + m.vx * dt + 1) % 1;
+            m.y = (m.y + m.vy * dt + 1) % 1;
+          }
+          const twinkle = 0.55 + Math.sin(now * 0.0018 + m.phase) * 0.45;
+          ctx.beginPath();
+          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.color;
+          ctx.globalAlpha = m.a * twinkle * (0.45 + 0.55 * causticAlpha);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 4. Articulated Koi Fish swimming UNDER text
+        for (let i = 0; i < koiList.length; i++) {
+          const k = koiList[i];
+          if (!prefersReducedMotion) updateKoi(k);
+          drawKoi(k, now, koiAlpha);
+        }
+
+        // 5. Floating Lure Pellets
+        for (let i = lures.length - 1; i >= 0; i--) {
+          const l = lures[i];
+          l.life -= 0.0014;
+          if (l.eaten || l.life <= 0) {
+            lures.splice(i, 1);
+            continue;
+          }
+          const bob = Math.sin(now * 0.006 + l.phase) * 1.4;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(l.x, l.y + bob, l.r + 3.5, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(103, 232, 249, ${(0.45 * l.life).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(l.x, l.y + bob, l.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(249, 115, 22, ${(0.92 * l.life).toFixed(2)})`;
+          ctx.shadowColor = "#F97316";
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 6. Expanding Concentric Water Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += rp.speed;
+          const progress = rp.r / rp.maxR;
+          const alpha = rp.alpha * (1 - progress);
+          if (progress >= 1 || alpha <= 0.01) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${rp.color}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.6, rp.lineWidth * (1 - progress * 0.6));
+          ctx.stroke();
+        }
+
+        // 7. Tiny Splash Droplets
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const sp = splashes[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.94;
+          sp.vy *= 0.94;
+          sp.life -= 0.032;
+          if (sp.life <= 0) {
+            splashes.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${sp.color}, ${(sp.life * 0.85).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // 8. Corner Lily Pads & Blossoms (subtle organic frame)
+        if (cornerAlpha > 0.06) {
+          for (let i = 0; i < lilyPads.length; i++) {
+            drawLilyPad(lilyPads[i], now, cornerAlpha);
+          }
+          for (let i = 0; i < blossoms.length; i++) {
+            drawBlossom(blossoms[i], now, cornerAlpha);
+          }
+        }
+      }
+
+      render(performance.now());
+      window.addEventListener("resize", resize);
     })();
 
     // =========================================================================
@@ -3836,7 +4469,9 @@
       }, { passive: true });
 
       window.addEventListener("mousedown", (e) => {
-        spawnSparks(e.clientX, e.clientY, 8, true);
+        if (e.target && e.target.closest && e.target.closest("a, button, .spotlight-card, #orix-stage, #skills-orb-canvas")) {
+          spawnSparks(e.clientX, e.clientY, 8, true);
+        }
       }, { passive: true });
 
       // Magnetic button micro-attraction
@@ -3972,6 +4607,14 @@
           osc.frequency.exponentialRampToValueAtTime(110, now + 0.24);
           gain.gain.setValueAtTime(0.045, now);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+        } else if (type === "plop") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.065);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.042, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
         } else if (type === "open") {
           osc.type = "triangle";
           osc.frequency.setValueAtTime(280, now);
