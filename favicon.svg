@@ -78,9 +78,9 @@
     </linearGradient>
   </defs>
 
-  <g id="orix-kingfisher">
+  <g id="ritaka-kingfisher">
     <!-- 1. Far Wing -->
-    <g id="orix-wing-far">
+    <g id="ritaka-wing-far">
       <polygon points="246,214 265,199 274,205 270,217 252,222" fill="url(#wingFeatherFar)" />
       <polyline points="264,200 274,205 270,216" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
       <polygon points="240,206 259,187 268,189 265,199 246,214" fill="url(#wingFeatherFar)" />
@@ -109,7 +109,7 @@
     </g>
 
     <!-- 2. Tail -->
-    <g id="orix-tail">
+    <g id="ritaka-tail">
       <polygon points="326,348 342,377 355,382 334,344" fill="url(#polyAbyssalDark)" />
       <polygon points="334,344 355,382 370,386 342,340" fill="url(#polyAzureMid)" />
       <polygon points="342,340 370,386 383,387 348,334" fill="url(#polyAzureBright)" />
@@ -118,7 +118,7 @@
     </g>
 
     <!-- 3. Talons -->
-    <g id="orix-talons">
+    <g id="ritaka-talons">
       <polygon points="289,333 298,335 296,354 288,352" fill="url(#polyAbyssalDark)" />
       <polygon points="293,355 291,372 302,380 314,376 303,375 296,368 297,355" fill="url(#polyAzureBright)" />
       <polygon points="306,314 324,308 336,332 329,344 309,326" fill="url(#polyAzureBright)" />
@@ -128,7 +128,7 @@
     </g>
 
     <!-- 4. Torso & Low-Poly Orange Chest -->
-    <g id="orix-torso">
+    <g id="ritaka-torso">
       <polygon points="225,224 266,225 250,242 232,232" fill="url(#polySpecWhiteCyan)" />
       <polygon points="232,232 250,242 252,265 225,252" fill="url(#polyAzureBright)" />
       <polygon points="225,252 252,265 224,274" fill="url(#polyAzureMid)" />
@@ -148,7 +148,7 @@
     </g>
 
     <!-- 5. Head & Harpoon Arrow Beak -->
-    <g id="orix-head">
+    <g id="ritaka-head">
       <polygon points="175,220 202,219 232,232 200,244" fill="url(#polySpecCyan)" />
       <polygon points="175,220 200,244 172,252" fill="url(#polyAzureMid)" />
       <polygon points="155,235 175,220 172,252" fill="url(#polyAzureBright)" />
@@ -181,7 +181,7 @@
     </g>
 
     <!-- 6. Near Wing -->
-    <g id="orix-wing-near">
+    <g id="ritaka-wing-near">
       <polygon points="285,244 332,260 348,252 298,234" fill="url(#wingFeatherNear)" />
       <polyline points="304,251 332,260 348,252 322,242" stroke="#06B6D4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
       <polygon points="295,233 348,250 367,238 310,223" fill="url(#wingFeatherNear)" />
